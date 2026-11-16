@@ -1236,7 +1236,7 @@ hide: true
 
 3. Billets avec leur tarif, y compris sans tarif
 
-4. Toutes les œuvres avec leur technique, même inconnue
+4. Ajouter une technique, puis œuvres et techniques sans correspondance
 
 5. Œuvres jamais exposées, avec `LEFT JOIN` puis `RIGHT JOIN`
 

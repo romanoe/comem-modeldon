@@ -52,7 +52,8 @@
       "src": "cours/05-interroger.md",
       "out": "05-interroger",
       "title": "Interroger les données",
-      "tp": "05-interroger/tp"
+      "tp": "05-interroger/tp",
+      "corrige": "exercices/musee-requetes-corrige.sql"
     },
     {
       "src": "cours/06-connecter.md",
