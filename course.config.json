@@ -59,7 +59,8 @@
       "src": "cours/06-connecter.md",
       "out": "06-connecter",
       "title": "Connecter les données",
-      "tp": "06-connecter/tp"
+      "tp": "06-connecter/tp",
+      "corrige": "exercices/musee-jointures-corrige.sql"
     },
     {
       "src": "cours/07-analyser.md",
