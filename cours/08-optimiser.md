@@ -101,10 +101,10 @@ layout: two-cols
 
 ::left::
 
-- Sans index : chaque ligne est lue
-- Durée proportionnelle au nombre de lignes
-- 22 livres : invisible
-- Un million de livres : mesurable
+- Sans index : **chaque ligne** est lue
+- Durée **proportionnelle** au nombre de lignes
+- 22 livres : différence **invisible**
+- Un million de livres : différence **mesurable**
 
 ::right::
 
@@ -145,9 +145,9 @@ WHERE titre = 'Livre 777777';
 
 <v-click>
 
-- Une ligne retournée, un million de lignes lues
-- Environ 40 ms, selon la machine
-- Durée multipliée par le nombre de recherches
+- Une ligne retournée, **un million de lignes lues**
+- Environ **40 ms**, selon la machine
+- Durée **multipliée** par le nombre de recherches
 
 </v-click>
 
@@ -167,10 +167,11 @@ class: compact split
 
 ::left::
 
-- Structure triée, séparée de la table
-- Une valeur, puis le numéro de sa ligne
-- Recherche directe, sans parcours
-- Comme l'index à la fin d'un livre
+- **Structure triée**, séparée de la table
+- Une **valeur**, puis le **numéro de sa ligne**
+- **Recherche directe**, sans parcours
+- Comme **l'index à la fin d'un livre**
+- Table : **ordre d'arrivée** · index : **ordre des valeurs**
 
 ::right::
 
@@ -181,20 +182,46 @@ class: compact split
 | id | annee |
 |---|---|
 | 1 | 1831 |
-| 13 | 1885 |
-| 18 | 1942 |
-| 21 | 1983 |
-| 22 | 2008 |
+| 2 | 1862 |
+| 3 | 1856 |
+| 4 | 1832 |
+| 5 | 1846 |
 
 `idx_livres_annee`
 
 | annee | id |
 |---|---|
 | 1831 | 1 |
-| 1885 | 13 |
-| 1942 | 18 |
-| 1983 | 21 |
-| 2008 | 22 |
+| 1832 | 4 |
+| 1846 | 5 |
+| 1856 | 3 |
+| 1862 | 2 |
+
+---
+layout: two-cols
+---
+
+::title::
+# B-tree
+
+::left::
+
+- **Seul type d'index** de SQLite
+- **Arbre trié** : chaque étape écarte une partie
+- Sert `=`, `<`, `>`, `BETWEEN`, `ORDER BY`
+- Comme un **annuaire** : ouvrir au milieu, recouper
+
+<Card color="#6b7280" tag="note" title="Autres index" footer="Infradon">
+<template #icon><pixelarticons-book-open /></template>
+<strong>Hash</strong>, <strong>GIN</strong>, <strong>GiST</strong>, <strong>SP-GiST</strong> : propres à PostgreSQL, vus en Infradon.
+</Card>
+
+::right::
+
+<Figure
+  src="/images/08/btree-annuaire.svg"
+  alt="Recherche de Dupont dans un annuaire : milieu, puis lettre D, puis la bonne page"
+/>
 
 ---
 layout: two-cols
@@ -205,9 +232,9 @@ layout: two-cols
 
 ::left::
 
-- Nom, table, colonne
-- Convention : `idx_table_colonne`
-- Requêtes inchangées : le SGBD choisit seul
+- **Nom**, **table**, **colonne**
+- **Convention** : `idx_table_colonne`
+- **Requêtes inchangées** : le SGBD choisit seul
 - `DROP INDEX` : supprime l'index, pas les données
 - `.indexes` : liste les index
 
@@ -254,9 +281,9 @@ WHERE titre = 'Livre 777777';
 
 <v-click>
 
-- Requête identique à la précédente
-- Moins d'une milliseconde
-- Même résultat : `id` 777799
+- Requête **identique** à la précédente
+- **Moins d'une milliseconde**
+- **Même résultat** : `id` 777799
 
 </v-click>
 
@@ -269,11 +296,11 @@ layout: two-cols
 
 ::left::
 
-- `PRIMARY KEY` : accès direct, sans index à créer
-- `UNIQUE` : index créé par SQLite
-- Clé composite : index créé par SQLite
-- `REFERENCES` : aucun index
-- Clé étrangère : index à poser soi-même
+- `PRIMARY KEY` : **accès direct**, sans index à créer
+- `UNIQUE` : **index créé** par SQLite
+- Clé composite : **index créé** par SQLite
+- `REFERENCES` : **aucun index**
+- Clé étrangère : **index à poser** soi-même
 
 ::right::
 
@@ -302,11 +329,11 @@ layout: two-cols
 
 ::left::
 
-- Placé devant la requête
-- Affiche le plan, sans exécuter la requête
-- `SCAN` : parcours complet
-- `SEARCH` : accès direct
-- `USE TEMP B-TREE` : tri sans index
+- Placé **devant la requête**
+- Affiche le **plan**, sans exécuter la requête
+- `SCAN` : **parcours complet**
+- `SEARCH` : **accès direct**
+- `USE TEMP B-TREE` : **tri sans index**
 
 ::right::
 
@@ -356,8 +383,8 @@ SELECT titre FROM livres WHERE annee = 1885;
 
 <v-click>
 
-- Vérification sans mesurer de durée
-- Fonctionne aussi sur une petite base
+- **Vérification** sans mesurer de durée
+- Fonctionne aussi sur une **petite base**
 
 </v-click>
 
@@ -402,8 +429,8 @@ ON livres (auteur_id);
 
 <v-click>
 
-- Avant : tous les livres parcourus
-- Après : 11 auteur·rice·s parcouru·e·s
+- Avant : **tous les livres** parcourus
+- Après : **11 auteur·rice·s** parcouru·e·s
 
 </v-click>
 
@@ -422,10 +449,10 @@ layout: two-cols
 
 ::left::
 
-- Plusieurs colonnes, dans un ordre choisi
-- Trié par la première, puis par la suivante
-- Utilisable dès la première colonne
-- Deuxième colonne seule : `SCAN`
+- **Plusieurs colonnes**, dans un **ordre** choisi
+- Trié par la **première**, puis par la suivante
+- Utilisable dès la **première colonne**
+- **Deuxième colonne seule** : `SCAN`
 
 ::right::
 
@@ -481,8 +508,8 @@ ON emprunts (lecteur_id);
 
 <v-click>
 
-- `livre_id` : première colonne de la clé
-- `lecteur_id` : deuxième colonne, index à ajouter
+- `livre_id` : **première colonne** de la clé
+- `lecteur_id` : deuxième colonne, **index à ajouter**
 
 </v-click>
 
@@ -504,8 +531,8 @@ WHERE titre LIKE '%min%';
 -- SCAN livres
 ```
 
-- Index trié par le début du texte
-- Début inconnu : parcours complet
+- Index trié par le **début du texte**
+- Début inconnu : **parcours complet**
 
 ::right::
 
@@ -519,8 +546,8 @@ WHERE titre = 'Germinal';
 --   idx_livres_titre (titre=?)
 ```
 
-- Valeur exacte : accès direct
-- Plan toujours vérifié
+- **Valeur exacte** : accès direct
+- **Plan** toujours vérifié
 
 ---
 layout: section
@@ -537,10 +564,9 @@ layout: two-cols
 
 ::left::
 
-- Lecture accélérée
-- `INSERT`, `UPDATE`, `DELETE` : index aussi mis à jour
-- Fichier plus lourd
-- Chaque index ajoute ce coût
+- **Lecture accélérée**
+- `INSERT`, `UPDATE`, `DELETE` : **index aussi mis à jour** -> lenteur d'écriture
+- Fichier **plus lourd**
 
 ::right::
 
@@ -554,7 +580,7 @@ layout: two-cols
 | 100 000 `INSERT` | 30 ms | 110 ms |
 | Taille du fichier | 31 Mo | 52 Mo |
 
-- Ordre de grandeur, selon la machine
+- **Ordre de grandeur**, selon la machine
 
 ---
 layout: default
@@ -603,9 +629,9 @@ ON emprunts (lecteur_id);
 
 <v-click>
 
-- `titre` : recherche fréquente
-- `lecteur_id` : deuxième colonne de la clé
-- `rendu` : deux valeurs, index écarté
+- `titre` : **recherche fréquente**
+- `lecteur_id` : **deuxième colonne** de la clé
+- `rendu` : deux valeurs, **index écarté**
 
 </v-click>
 
@@ -625,11 +651,11 @@ class: compact
 
 ::left::
 
-- Redondance volontaire, après la normalisation
-- But : des lectures plus rapides
-- Prix : des copies à synchroniser
-- Index d'abord, dénormalisation ensuite
-- Toujours après une mesure
+- **Redondance volontaire**, après la normalisation
+- But : des **lectures plus rapides**
+- Prix : des **copies à synchroniser**
+- **Index d'abord**, dénormalisation ensuite
+- Toujours après une **mesure**
 
 ::right::
 
@@ -643,7 +669,7 @@ class: compact
 | 6 | Madame Bovary | 2 |
 | 18 | L'Étranger | 2 |
 
-- `nb_emprunts` : attribut dérivé stocké
+- `nb_emprunts` : **attribut dérivé stocké**
 
 ---
 layout: default
@@ -713,9 +739,9 @@ WHERE livre_id = 18;
 
 <v-click>
 
-- Accès direct : index de la clé composite
-- Compteur inutile
-- Plan d'abord, dénormalisation seulement si mesure
+- **Accès direct** : index de la clé composite
+- Compteur **inutile**
+- **Plan d'abord**, dénormalisation seulement si mesure
 
 </v-click>
 
