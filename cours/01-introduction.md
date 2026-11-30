@@ -245,7 +245,6 @@ CREATE TABLE oeuvres (
 layout: grid
 cols: 3
 align: stretch
-content: center
 ---
 
 # Liens utiles

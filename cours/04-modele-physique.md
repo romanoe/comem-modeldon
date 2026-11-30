@@ -118,7 +118,6 @@ layout: section
 layout: grid
 cols: 4
 align: stretch
-content: center
 ---
 
 # Types SQLite

@@ -337,7 +337,6 @@ layout: two-cols
 layout: grid
 cols: 3
 align: stretch
-content: center
 ---
 
 # Choix d'un format

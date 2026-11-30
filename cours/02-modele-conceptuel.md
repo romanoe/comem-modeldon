@@ -37,7 +37,6 @@ Le modèle relationnel, puis le diagramme : entités, attributs, types, contrain
 ---
 layout: grid
 cols: 2
-content: center
 ---
 
 # Les deux domaines
@@ -111,7 +110,6 @@ content: center
 ---
 layout: grid
 cols: 2
-content: center
 ---
 
 # Autres modèles

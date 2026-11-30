@@ -687,7 +687,6 @@ layout: default
 layout: grid
 cols: 3
 align: stretch
-content: center
 ---
 
 # Trois cas de dénormalisation
