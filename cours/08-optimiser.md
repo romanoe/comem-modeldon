@@ -807,7 +807,6 @@ layout: section
 
 ---
 layout: two-cols
-hide: true
 ---
 
 ::title::
