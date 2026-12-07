@@ -529,7 +529,7 @@ layout: two-cols
 | 06 | Connecter | Relier des tables avec des jointures |
 | 07 | Analyser | Agréger des données et créer des vues |
 | 08 | Optimiser | Indexer et lire un plan d'exécution |
-| 09 | Semi-structuré | Lire et produire du JSON |
+| 09 | Semi-structuré | Importer un CSV, lire et produire du JSON |
 
 ---
 layout: section
@@ -664,7 +664,7 @@ Cours et TP portent sur ce même musée, enrichi séance après séance.
 | 06 | Relier œuvre, artiste et salle |
 | 07 | Chiffre d'affaires · fréquentation par salle |
 | 08 | Accélérer les requêtes fréquentes |
-| 09 | Catalogue JSON pour l'app mobile |
+| 09 | Import de la billetterie · catalogue JSON |
 
 ---
 layout: two-cols

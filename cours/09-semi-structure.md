@@ -34,7 +34,7 @@ layout: default
 
 <Card title="Aujourd'hui" color="#e92528">
 <template #icon><pixelarticons-braces /></template>
-Quand le tableau ne suffit plus : le format JSON, ce qu'il apporte et ce qu'il coûte face au relationnel. Puis le lire et le produire avec SQLite.
+Au-delà du tableau : formes de données, formats d'échange CSV et JSON, imbrication ou référence. Puis importer, lire et produire avec SQLite.
 </Card>
 
 ---
@@ -53,7 +53,7 @@ content: center
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Semi-structuré" color="#e92528" footer="cours 09 · ce cours">
 <template #icon><pixelarticons-braces /></template>
-<strong>Au-delà du tableau</strong> · lire et produire du JSON.
+<strong>Au-delà du tableau</strong> · CSV, JSON et documents.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Examen final" footer="janvier-février">
@@ -73,6 +73,7 @@ layout: two-cols
 - Ouvrir <a href="https://github.com/romanoe/comem-modeldon-tp">comem-modeldon-tp</a> dans VS Code
 - <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque.sql" download>bibliotheque.sql</a> : structure
 - <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque-donnees.sql" download>bibliotheque-donnees.sql</a> : données
+- <a href="https://comem-modeldon.onrender.com/exercices/acquisitions.csv" download>acquisitions.csv</a> : livres à importer
 - Base absente : la recréer avec `.read`
 
 ::right::
@@ -89,7 +90,28 @@ sqlite> .tables
 layout: section
 ---
 
-# Quand le tableau ne suffit plus
+# Formes de données
+
+---
+layout: grid
+cols: 3
+align: stretch
+---
+
+# Trois formes de données
+
+<Card title="Structurée">
+<template #icon><pixelarticons-table /></template>
+<strong>Schéma fixé d'avance</strong> · tables SQL, une colonne par champ.
+</Card>
+<Card title="Semi-structurée" color="#e92528">
+<template #icon><pixelarticons-braces /></template>
+<strong>Structure dans la donnée</strong> · JSON, XML, YAML, champs variables.
+</Card>
+<Card title="Non structurée">
+<template #icon><pixelarticons-article /></template>
+<strong>Aucune structure exploitable</strong> · texte libre, image, son.
+</Card>
 
 ---
 layout: two-cols
@@ -158,6 +180,135 @@ Combien de colonnes ajouter à `livres` ?
 - Une colonne par champ possible
 - Beaucoup de cases vides
 - Nouveau format : `ALTER TABLE`
+
+</v-click>
+
+---
+layout: section
+---
+
+# Formats d'échange
+
+---
+layout: two-cols
+---
+
+::title::
+# Quatre formats
+
+::left::
+
+- CSV : une ligne par fiche, valeurs séparées par virgules
+- JSON : objets et tableaux, échange entre applications
+- XML : balises ouvrantes et fermantes
+- YAML : indentation, fichiers de configuration
+- JSON, XML, YAML : un même arbre
+
+::right::
+
+```xml
+<livre>
+  <titre>Germinal</titre>
+  <annee>1885</annee>
+  <genres><genre>roman</genre></genres>
+</livre>
+```
+
+```yaml
+titre: Germinal
+annee: 1885
+genres:
+  - roman
+```
+
+---
+layout: two-cols
+---
+
+::title::
+# Format CSV
+
+::left::
+
+- **C**omma-**S**eparated **V**alues : du texte
+- Première ligne : noms des colonnes
+- Une valeur par case, aucune imbrication
+- Aucun type : tout est texte
+- Export de tableur, échange entre logiciels
+
+::right::
+
+```csv
+titre,auteur,pages
+Les Misérables,Victor Hugo,1500
+Candide,Voltaire,160
+Le Rouge et le Noir,Stendhal,650
+Bel-Ami,Guy de Maupassant,420
+Le Comte de Monte-Cristo,Alexandre Dumas,1300
+```
+
+---
+layout: two-cols
+---
+
+::title::
+# Import d'un CSV
+
+::left::
+
+- `.import --csv` : fichier, puis table
+- Table absente : créée, colonnes `TEXT`
+- Table existante : ses types s'appliquent
+- `--skip 1` : ignore la ligne d'en-tête
+- `typeof(colonne)` : type de la valeur stockée
+
+::right::
+
+```bash
+sqlite> .import --csv fichier.csv nom_table
+
+sqlite> CREATE TABLE nom_table (...);
+sqlite> .import --csv --skip 1 fichier.csv nom_table
+
+sqlite> SELECT typeof(colonne) FROM nom_table;
+```
+
+---
+layout: two-cols
+---
+
+::title::
+# Exemple : *acquisitions*
+
+::left::
+
+### Besoins
+
+> « Le fournisseur envoie la liste des acquisitions en CSV. On cherche les livres de plus de 500 pages. »
+
+### Question
+
+Combien de livres dans le résultat ?
+
+::right::
+
+<v-click>
+
+```bash
+sqlite> .import --csv acquisitions.csv acquisitions
+sqlite> SELECT titre, pages
+   ...> FROM acquisitions
+   ...> WHERE pages > 500;
+Le Rouge et le Noir|650
+```
+
+</v-click>
+
+<v-click>
+
+- `pages` importé en `TEXT` : comparaison de textes
+- `'1500' < '500'`, comme dans un dictionnaire
+- Correction : table typée d'abord, puis `--skip 1`
 
 </v-click>
 
@@ -279,7 +430,7 @@ layout: two-cols
 layout: section
 ---
 
-# Modèle relationnel et JSON
+# Modélisation d'un document
 
 ---
 layout: default
@@ -345,9 +496,9 @@ align: stretch
 <template #icon><pixelarticons-database /></template>
 Données liées, contraintes, indicateurs. <strong>Le choix par défaut</strong>.
 </Card>
-<Card title="JSON en échange" color="#16a34a">
+<Card title="Format d'échange" color="#16a34a">
 <template #icon><pixelarticons-arrow-right /></template>
-Envoi vers une application, export, configuration. <strong>Le bon usage</strong>.
+CSV ou JSON : export, envoi vers une application. <strong>Le bon usage</strong>.
 </Card>
 <Card title="Colonne JSON" color="#d97706">
 <template #icon><pixelarticons-braces /></template>
@@ -358,7 +509,7 @@ Champs variables, rarement filtrés, dans une table. <strong>À réserver à ce 
 layout: section
 ---
 
-# Lire du JSON avec SQLite
+# JSON avec SQLite
 
 ---
 layout: two-cols
@@ -463,12 +614,6 @@ FROM livres
 WHERE details ->> '$.fromat' = 'audio';
 -- Aucune ligne, aucune erreur
 ```
-
----
-layout: section
----
-
-# Produire du JSON avec SQLite
 
 ---
 layout: two-cols
@@ -585,36 +730,6 @@ GROUP BY a.id, a.nom;
 </v-click>
 
 ---
-layout: two-cols
----
-
-::title::
-# Export d'un fichier
-
-::left::
-
-- `.mode json` : résultat au format JSON
-- `.once` : prochain résultat écrit dans un fichier
-- Colonnes du `SELECT` : clés du document
-- `.mode list` : retour à l'affichage par défaut
-
-::right::
-
-```bash
-sqlite> .mode json
-sqlite> .once catalogue.json
-sqlite> SELECT titre, annee
-   ...> FROM livres
-   ...> WHERE auteur_id = 5;
-```
-
-```json
-[{"titre":"L'Assommoir","annee":1877},
-{"titre":"Au Bonheur des Dames","annee":1883},
-{"titre":"Germinal","annee":1885}]
-```
-
----
 layout: default
 ---
 
@@ -622,12 +737,13 @@ layout: default
 
 | Outil | Usage |
 |---|---|
+| `.import --csv` | Import d'un fichier CSV |
+| `typeof` | Type de la valeur stockée |
 | Objet `{ }`, tableau `[ ]` | Structure d'un document JSON |
 | `json_valid` | Contrôle de la syntaxe |
 | `->>` et `$.cle` | Lecture d'une valeur |
 | `json_object` | Une ligne, un objet |
 | `json_group_array` | Plusieurs lignes, un tableau |
-| `.mode json`, `.once` | Export dans un fichier |
 
 ---
 layout: two-cols
@@ -650,7 +766,28 @@ layout: two-cols
 - Modélisation : cours 01 à 04
 - SQL : cours 05 à 07
 - Optimisation : cours 08
-- JSON : cours 09
+- Semi-structuré : cours 09
+
+---
+layout: grid
+cols: 3
+align: stretch
+---
+
+# Pour la suite
+
+<Card title="Import et nettoyage" footer="Infradon · cours 02">
+<template #icon><pixelarticons-download /></template>
+<strong>CSV de terrain</strong> · staging, rejets, import rejouable.
+</Card>
+<Card title="JSONB" footer="Infradon · cours 05">
+<template #icon><pixelarticons-braces /></template>
+<strong>JSON dans PostgreSQL</strong> · stocké en binaire, indexé.
+</Card>
+<Card title="NoSQL" footer="Infradon · cours 05">
+<template #icon><pixelarticons-database /></template>
+<strong>Au-delà des tables</strong> · document, clé-valeur, graphe.
+</Card>
 
 ---
 layout: section
@@ -670,11 +807,11 @@ routeAlias: tp
 
 1. Ouvrir `musee.db` dans l'environnement de TP
 
-2. Écrire `musee-json.sql` : une requête commentée par question
+2. Télécharger <a href="https://comem-modeldon.onrender.com/exercices/billetterie.csv" download>billetterie.csv</a>
 
-3. Produire les fiches avec `json_object` et `json_group_array`
+3. Écrire `musee-json.sql` : une requête commentée par question
 
-4. Exporter `catalogue.json` pour l'application mobile
+4. Produire les fiches avec `json_object` et `json_group_array`
 
 5. Noter ce que chaque forme facilite et complique
 
@@ -708,24 +845,24 @@ hide: true
 
 ::left::
 
-1. Écrire à la main la fiche JSON d'une œuvre
+1. Importer `billetterie.csv` dans une table `ventes`
 
-2. Vérifier ce document avec `json_valid`
+2. Ventes triées par prix : ordre obtenu, `typeof(prix)`
 
-3. Fiche d'une œuvre : titre, année, artiste, technique
+3. Table `ventes` typée, import avec `--skip 1`, nouveau tri
 
-4. Fiche d'une œuvre sans technique : valeur obtenue
+4. Écrire à la main la fiche JSON d'une œuvre
 
-5. Fiche d'une exposition avec la liste de ses œuvres
+5. Vérifier ce document avec `json_valid`
 
 ::right::
 
-6. Exporter le catalogue dans `catalogue.json`
+6. Fiche d'une œuvre : titre, année, artiste, technique
 
-7. Ajouter une colonne `details` à `oeuvres`, contrôlée par `json_valid`
+7. Fiche d'une œuvre sans technique : valeur obtenue
 
-8. Remplir `details` pour deux œuvres de formats différents
+8. Fiche d'une exposition avec la liste de ses œuvres
 
-9. Lire une clé de `details`, regarder le plan
+9. Colonne `details` sur `oeuvres` : deux formats, une clé lue
 
 10. Relationnel ou JSON : quelles données du musée, et pourquoi
