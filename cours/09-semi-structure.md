@@ -755,7 +755,7 @@ layout: two-cols
 ::left::
 
 - 50 % de la note
-- Janvier-février
+- 28 janvier
 - Format papier
 - Questions ouvertes et QCM
 
