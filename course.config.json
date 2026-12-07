@@ -73,7 +73,8 @@
       "src": "cours/08-optimiser.md",
       "out": "08-optimiser",
       "title": "Indexer et optimiser",
-      "tp": "08-optimiser/tp"
+      "tp": "08-optimiser/tp",
+      "corrige": "exercices/musee-index-corrige.sql"
     },
     {
       "src": "cours/09-semi-structure.md",
