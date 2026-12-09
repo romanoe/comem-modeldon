@@ -24,10 +24,10 @@ layout: default
 
 # Cours précédent
 
-- Donnée, information, connaissance
-- Les limites du tableur
-- Base de données et SGBD
-- Entités, attributs et relations dans un besoin
+- **Donnée, information, connaissance**
+- Les **limites du tableur**
+- **Base de données** et **SGBD**
+- **Entités, attributs et relations** dans un besoin
 
 <Card title="Aujourd'hui" color="#e92528">
 <template #icon><pixelarticons-layout /></template>
@@ -66,7 +66,7 @@ layout: two-cols
 ::left::
 
 - Les données vivent dans des **tables**
-- Une ligne par objet, une colonne par information
+- **Une ligne par objet**, **une colonne par information**
 - Chaque ligne s'identifie par une **clé**
 - Les tables se relient par des **valeurs**
 
@@ -91,17 +91,17 @@ content: center
 
 <Card title="Conceptuel" color="#e92528" footer="cours 02 · ce cours">
 <template #icon><pixelarticons-lightbulb /></template>
-<strong>MCD</strong> · ce que dit le métier : entités, attributs, relations. 
+Le MCD décrit le métier : entités, attributs et relations. 
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Logique" footer="cours 03 · Modèle logique">
 <template #icon><pixelarticons-layout /></template>
-<strong>MLD</strong> · la traduction en tables, avec clés primaires et clés étrangères.
+Le MLD traduit ce modèle en tables, avec clés primaires et clés étrangères.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Physique" footer="cours 04 · Modèle physique">
 <template #icon><pixelarticons-database /></template>
-<strong>MPD</strong> · l'implémentation dans un SGBD précis : types SQLite, contraintes, index.
+Le MPD l'écrit pour un SGBD précis : types SQLite, contraintes, index.
 </Card>
 
 
@@ -182,7 +182,7 @@ class: compact
 - Objet **concret** ou **abstrait**, important pour le système
 - On collecte des **données** à son sujet
 - Elle regroupe des **attributs**
-- Représentation : un rectangle portant son nom
+- Représentation : un **rectangle** portant son nom
 
 
 <br>
@@ -235,8 +235,8 @@ layout: two-cols
 ::left::
 
 - Elle porte son **propre** identifiant
-- Elle existe sans dépendre d'une autre
-- La plupart des entités d'un modèle
+- Elle existe **sans dépendre** d'une autre
+- La **plupart des entités** d'un modèle
 
 ::right::
 
@@ -260,7 +260,7 @@ layout: two-cols
 > « On dit l'étagère 3 du rayon Romans. Le numéro repart à 1 dans chaque rayon. »
 
 - Elle n'existe pas sans son **parent**
-- Son identifiant emprunte celui du parent
+- Son identifiant **emprunte celui du parent**
 - Il faut le rayon **et** le numéro
 
 ::right::
@@ -285,8 +285,8 @@ layout: two-cols
 > « Un livre part et revient plusieurs fois, avec des lecteur·rice·s différent·e·s. On veut savoir qui a quoi, et depuis quand. »
 
 - Elle naît d'une **relation** entre deux entités
-- Elle porte les attributs de ce lien
-- La date ne tient ni dans l'une, ni dans l'autre
+- Elle porte les **attributs de ce lien**
+- La **date** ne tient ni dans l'une, ni dans l'autre
 
 ::right::
 
@@ -313,7 +313,7 @@ layout: two-cols
 ::left::
 
 - **Propriété** ou **caractéristique** de l'entité
-- Type de données : `VARCHAR`, `INTEGER`, `DATE`, `BOOLEAN`
+- **Type de données** : `VARCHAR`, `INTEGER`, `DATE`, `BOOLEAN`
 
 | Type | Valeur | Permet |
 |---|---|---|
@@ -341,9 +341,9 @@ layout: two-cols
 
 ::left::
 
-- Une seule valeur par occurrence
-- Une ligne dans la boîte
-- Le cas le plus fréquent
+- **Une seule valeur** par occurrence
+- **Une ligne** dans la boîte
+- Le cas le **plus fréquent**
 
 ::right::
 
@@ -362,8 +362,8 @@ layout: two-cols
 
 ::left::
 
-- Il contient plusieurs informations
-- Chacune mérite sa ligne (sinon la recherche par domaine est impossible ! )
+- Il contient **plusieurs informations**
+- Chacune mérite **sa ligne** (sinon la recherche par domaine est impossible ! )
 
 <Card color="#e92528" tag="danger" title="À éviter">
 <template #icon><pixelarticons-alert /></template>
@@ -389,8 +389,8 @@ layout: two-cols
 ::left::
 
 - Il se **calcule** à partir des autres
-- Il ne se stocke pas
-- Sinon il devient faux dès la prochaine saisie
+- Il **ne se stocke pas**
+- Sinon il devient **faux** dès la prochaine saisie
 
 <Card color="#e92528" tag="danger" title="À éviter" footer="cours 07 · Analyser les données">
 <template #icon><pixelarticons-calculator /></template>
@@ -451,8 +451,8 @@ layout: two-cols
 
 ### Recommandation
 
-- Sans signification métier
-- Stable dans le temps
+- **Sans signification métier**
+- **Stable** dans le temps
 
 ::right::
 
@@ -471,10 +471,10 @@ layout: two-cols
 
 ::left::
 
-- Identité portée par deux colonnes
-- Le couple est unique
-- Chaque colonne seule se répète
-- Deux marques `PK` dans la boîte
+- Identité portée par **deux colonnes**
+- Le **couple est unique**
+- Chaque colonne **seule se répète**
+- **Deux marques** `PK` dans la boîte
 
 ::right::
 
@@ -500,7 +500,7 @@ layout: two-cols
 ::left::
 
 - **Association** entre deux entités
-- Une ligne entre les deux entités
+- **Une ligne** entre les deux entités
 - Un **verbe à l'infinitif** posé au milieu de la ligne : p. ex. `emprunter`, `écrire`
 
 ::right::
@@ -541,8 +541,8 @@ Quels verbes reliant deux boîtes se cachent dans cette phrase ?
 
 
 
-- Trois verbes, trois relations
-- Aucune n'est une entité
+- Trois verbes, **trois relations**
+- **Aucune n'est une entité**
 
 </v-click>
 
@@ -642,7 +642,7 @@ Où se cache la relation N:M ?
 
 - Un étudiant suit `1..*` cours
 - Un cours est suivi par `1..*` étudiants
-- `1..*` des deux côtés : une relation N:M
+- `1..*` des deux côtés : une **relation N:M**
 
 </v-click>
 ---

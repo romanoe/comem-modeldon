@@ -25,9 +25,9 @@ layout: default
 
 - `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`
 - `COUNT(*)`, `COUNT(colonne)`, `COUNT(DISTINCT colonne)`
-- `GROUP BY` : une ligne par groupe
-- `WHERE` avant, `HAVING` après le regroupement
-- `CREATE VIEW` : requête enregistrée, toujours à jour
+- `GROUP BY` : **une ligne par groupe**
+- `WHERE` **avant**, `HAVING` **après** le regroupement
+- `CREATE VIEW` : **requête enregistrée**, toujours à jour
 
 <br>
 
@@ -47,17 +47,17 @@ content: center
 
 <Card title="Analyser" footer="cours 07 · fait">
 <template #icon><pixelarticons-chart /></template>
-<strong>Des indicateurs</strong> · compter, sommer, regrouper les lignes.
+Compter, additionner et regrouper les lignes.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Optimiser" color="#e92528" footer="cours 08 · ce cours">
 <template #icon><pixelarticons-zap /></template>
-<strong>Des requêtes rapides</strong> · index et plan d'exécution.
+Accélérer les requêtes avec des index, et le vérifier.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Semi-structuré" footer="cours 09 · La donnée semi-structurée">
 <template #icon><pixelarticons-braces /></template>
-<strong>Au-delà du tableau</strong> · lire et produire du JSON.
+Échanger des données en CSV et en JSON.
 </Card>
 
 ---
@@ -72,8 +72,8 @@ layout: two-cols
 - Ouvrir <a href="https://github.com/romanoe/comem-modeldon-tp">comem-modeldon-tp</a> dans VS Code
 - <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque.sql" download>bibliotheque.sql</a> : structure
 - <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque-donnees.sql" download>bibliotheque-donnees.sql</a> : données
-- <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque-volume.sql" download>bibliotheque-volume.sql</a> : un million de livres
-- `.timer on` : durée de chaque requête
+- <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque-volume.sql" download>bibliotheque-volume.sql</a> : **un million de livres**
+- `.timer on` : **durée de chaque requête**
 
 ::right::
 
@@ -235,8 +235,8 @@ layout: two-cols
 - **Nom**, **table**, **colonne**
 - **Convention** : `idx_table_colonne`
 - **Requêtes inchangées** : le SGBD choisit seul
-- `DROP INDEX` : supprime l'index, pas les données
-- `.indexes` : liste les index
+- `DROP INDEX` : **supprime l'index**, pas les données
+- `.indexes` : **liste les index**
 
 ::right::
 
@@ -693,15 +693,15 @@ align: stretch
 
 <Card title="Valeur historique" color="#16a34a">
 <template #icon><pixelarticons-clock /></template>
-La <strong>durée de prêt</strong> figée sur l'emprunt : la règle de ce jour-là. <strong>Légitime</strong>.
+La durée de prêt copiée sur l'emprunt garde la règle de ce jour-là. C'est légitime.
 </Card>
 <Card title="Agrégat précalculé" color="#d97706">
 <template #icon><pixelarticons-calculator /></template>
-Un compteur <code>nb_emprunts</code> sur le livre. <strong>Acceptable</strong> si mesuré et automatisé.
+Un compteur <code>nb_emprunts</code> sur le livre se défend, s'il est mesuré et mis à jour automatiquement.
 </Card>
 <Card title="Copie de confort" color="#e92528">
 <template #icon><pixelarticons-close /></template>
-<code>titre</code> recopié dans <code>emprunts</code>. <strong>Non</strong> : l'erreur de 2NF du cours 03.
+Recopier <code>titre</code> dans <code>emprunts</code>, c'est l'erreur de 2NF vue au cours 03.
 </Card>
 
 ---

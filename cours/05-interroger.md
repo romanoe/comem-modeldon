@@ -24,11 +24,11 @@ layout: default
 
 # Cours précédent
 
-- Types SQLite : `INTEGER`, `REAL`, `TEXT`
-- `CREATE TABLE` et contraintes de colonne
-- Clé étrangère et modes de suppression
-- Clé primaire composite de la table de liaison
-- `DROP TABLE` et `ALTER TABLE` : modifier la structure
+- **Types SQLite** : `INTEGER`, `REAL`, `TEXT`
+- `CREATE TABLE` et **contraintes de colonne**
+- **Clé étrangère** et **modes de suppression**
+- **Clé primaire composite** de la table de liaison
+- `DROP TABLE` et `ALTER TABLE` : **modifier la structure**
 
 <br>
 
@@ -48,17 +48,17 @@ content: center
 
 <Card title="Structure" footer="cours 02 à 04 · fait">
 <template #icon><pixelarticons-database /></template>
-<strong>MCD, MLD, MPD</strong> · des tables vides, typées et contraintes.
+Les tables existent, typées et contraintes, mais encore vides.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Interroger" color="#e92528" footer="cours 05 · ce cours">
 <template #icon><pixelarticons-search /></template>
-<strong>Une table</strong> · lire, filtrer, trier, modifier ses lignes.
+Lire, filtrer, trier et modifier les lignes d'une table.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Connecter" footer="cours 06 · Connecter les données">
 <template #icon><pixelarticons-git-merge /></template>
-<strong>Plusieurs tables</strong> · les recoller par leurs clés étrangères.
+Recoller plusieurs tables par leurs clés étrangères.
 </Card>
 
 ---
@@ -94,7 +94,7 @@ layout: two-cols
 - Rouvrir dans le container : **Reopen in Container**
 - <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque.sql" download>bibliotheque.sql</a> : structure
 - <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque-donnees.sql" download>bibliotheque-donnees.sql</a> : données
-- Base absente : la recréer avec `.read`
+- **Base absente** : la recréer avec `.read`
 
 ::right::
 
@@ -121,11 +121,11 @@ layout: two-cols
 
 ::left::
 
-- `SELECT` : les colonnes à afficher
-- `FROM` : la table interrogée
-- `*` : toutes les colonnes
-- Résultat : une nouvelle table, jamais stockée
-- La table interrogée reste intacte
+- `SELECT` : les **colonnes à afficher**
+- `FROM` : la **table interrogée**
+- `*` : **toutes les colonnes**
+- Résultat : une nouvelle table, **jamais stockée**
+- La table interrogée **reste intacte**
 
 ::right::
 
@@ -167,9 +167,9 @@ FROM livres;
 
 <v-click>
 
-- Deux colonnes, dans l'ordre demandé
-- Toutes les lignes : aucun filtre
-- Ordre des lignes : non garanti
+- Deux colonnes, dans l'**ordre demandé**
+- Toutes les lignes : **aucun filtre**
+- Ordre des lignes : **non garanti**
 
 </v-click>
 
@@ -182,10 +182,10 @@ layout: two-cols
 
 ::left::
 
-- `AS` : renomme une colonne du résultat
-- Nom d'origine inchangé dans la table
-- `DISTINCT` : élimine les lignes dupliquées (doublons) dans les résultats d'une requête
-- Plusieurs colonnes : doublon si toutes les valeurs sont identiques
+- `AS` : **renomme** une colonne du résultat
+- Nom d'origine **inchangé** dans la table
+- `DISTINCT` : **élimine les lignes dupliquées** (doublons) dans les résultats d'une requête
+- Plusieurs colonnes : doublon si **toutes les valeurs sont identiques**
 
 ::right::
 
@@ -222,8 +222,8 @@ class: compact split
 | 2 | 1 |
 | 2 | 2 |
 
-- S'applique à toutes les colonnes du `SELECT`
-- Doublon : mêmes valeurs dans toutes ces colonnes
+- S'applique à **toutes les colonnes** du `SELECT`
+- Doublon : **mêmes valeurs** dans toutes ces colonnes
 
 ::right::
 
@@ -275,9 +275,9 @@ FROM emprunts;
 
 <v-click>
 
-- Sans `DISTINCT` : un numéro par emprunt
-- `AS` : en-tête `lecteur` dans le résultat
-- Les noms sont dans `lecteurs` : cours 06
+- Sans `DISTINCT` : **un numéro par emprunt**
+- `AS` : **en-tête** `lecteur` dans le résultat
+- Les noms sont dans `lecteurs` : **cours 06**
 
 </v-click>
 
@@ -296,11 +296,11 @@ layout: two-cols
 
 ::left::
 
-- Garde les lignes où la condition est vraie
-- Comparaison : `=`, `<>`, `<`, `>`, `<=`, `>=`
-- Combinaison : `AND`, `OR`, `NOT`
-- Texte entre apostrophes : `'roman'`
-- Parenthèses pour mêler `AND` et `OR`
+- Garde les lignes où la **condition est vraie**
+- **Comparaison** : `=`, `<>`, `<`, `>`, `<=`, `>=`
+- **Combinaison** : `AND`, `OR`, `NOT`
+- Texte entre **apostrophes** : `'roman'`
+- **Parenthèses** pour mêler `AND` et `OR`
 
 ::right::
 
@@ -343,9 +343,9 @@ WHERE annee < 1900
 
 <v-click>
 
-- `AND` : les deux conditions à la fois
-- Nombre sans apostrophes
-- `OR` élargirait le résultat
+- `AND` : **les deux conditions** à la fois
+- Nombre **sans apostrophes**
+- `OR` **élargirait** le résultat
 
 </v-click>
 
@@ -358,11 +358,11 @@ layout: two-cols
 
 ::left::
 
-- `BETWEEN` : intervalle, bornes comprises
-- `IN` : une valeur parmi une liste
-- `LIKE` : motif de texte
-- `%` : n'importe quelle suite de caractères
-- `_` : exactement un caractère
+- `BETWEEN` : **intervalle**, bornes comprises
+- `IN` : **une valeur parmi une liste**
+- `LIKE` : **motif de texte**
+- `%` : **n'importe quelle suite** de caractères
+- `_` : **exactement un caractère**
 
 ::right::
 
@@ -410,8 +410,8 @@ WHERE titre LIKE '%Terre%';
 
 <v-click>
 
-- 1852 et 1870 inclus
-- `%` des deux côtés : le mot n'importe où
+- 1852 et 1870 **inclus**
+- `%` des deux côtés : le mot **n'importe où**
 
 </v-click>
 
@@ -432,9 +432,9 @@ FROM livres
 WHERE rayon_id = NULL;
 ```
 
-- `NULL` : absence de valeur
-- Comparaison avec `NULL` : jamais vraie
-- Résultat toujours vide
+- `NULL` : **absence de valeur**
+- Comparaison avec `NULL` : **jamais vraie**
+- Résultat **toujours vide**
 
 ::right::
 
@@ -446,9 +446,9 @@ FROM livres
 WHERE rayon_id IS NULL;
 ```
 
-- `IS NULL` : la valeur manque
-- `IS NOT NULL` : la valeur existe
-- Ici : les livres pas encore rangés
+- `IS NULL` : **la valeur manque**
+- `IS NOT NULL` : **la valeur existe**
+- Ici : les livres **pas encore rangés**
 
 ---
 layout: section
@@ -465,11 +465,11 @@ layout: two-cols
 
 ::left::
 
-- `ASC` : ordre croissant, par défaut
-- `DESC` : ordre décroissant
-- Plusieurs colonnes : départage des ex aequo
-- `LIMIT` : nombre maximal de lignes
-- `ORDER BY` et `LIMIT` en fin de requête
+- `ASC` : ordre **croissant**, par défaut
+- `DESC` : ordre **décroissant**
+- Plusieurs colonnes : **départage** des ex aequo
+- `LIMIT` : **nombre maximal** de lignes
+- `ORDER BY` et `LIMIT` en **fin de requête**
 
 ::right::
 
@@ -512,9 +512,9 @@ LIMIT 3;
 
 <v-click>
 
-- `DESC` : le plus grand en premier
-- `LIMIT` sans `ORDER BY` : trois lignes au hasard
-- Ex aequo à 600 pages : un seul retenu
+- `DESC` : le **plus grand en premier**
+- `LIMIT` sans `ORDER BY` : trois lignes **au hasard**
+- Ex aequo à 600 pages : **un seul retenu**
 
 </v-click>
 
@@ -527,9 +527,9 @@ layout: two-cols
 
 ::left::
 
-- Ordre d'écriture imposé
-- Seules `SELECT` et `FROM` sont obligatoires
-- Une clause absente se saute
+- Ordre d'écriture **imposé**
+- Seules `SELECT` et `FROM` sont **obligatoires**
+- Une clause absente **se saute**
 
 ::right::
 
@@ -573,8 +573,8 @@ ORDER BY date_emprunt ASC;
 
 <v-click>
 
-- `rendu = 0` : `BOOLEAN` stocké en entier
-- Date `AAAA-MM-JJ` : ordre alphabétique égal à l'ordre chronologique
+- `rendu = 0` : `BOOLEAN` **stocké en entier**
+- Date `AAAA-MM-JJ` : ordre alphabétique égal à l'**ordre chronologique**
 
 </v-click>
 
@@ -593,11 +593,11 @@ layout: two-cols
 
 ::left::
 
-- Liste des colonnes, puis liste des valeurs
-- Même ordre dans les deux listes
-- Colonne omise : `NULL` ou `DEFAULT`
-- `id` omis : numéro attribué automatiquement
-- Plusieurs lignes : séparées par une virgule
+- **Liste des colonnes**, puis **liste des valeurs**
+- **Même ordre** dans les deux listes
+- **Colonne omise** : `NULL` ou `DEFAULT`
+- `id` omis : numéro **attribué automatiquement**
+- **Plusieurs lignes** : séparées par une virgule
 
 ::right::
 
@@ -641,9 +641,9 @@ VALUES ('Le Premier Homme', 1994, 8);
 
 <v-click>
 
-- `auteur_id` 8 : Albert Camus, dans `auteurs`
-- `rayon_id` omis : `NULL`, livre non rangé
-- `auteur_id` 99 : refusé par la clé étrangère
+- `auteur_id` 8 : **Albert Camus**, dans `auteurs`
+- `rayon_id` omis : `NULL`, **livre non rangé**
+- `auteur_id` 99 : **refusé** par la clé étrangère
 
 </v-click>
 
@@ -656,10 +656,10 @@ layout: two-cols
 
 ::left::
 
-- `SET` : nouvelle valeur de chaque colonne
-- `WHERE` : les lignes concernées
-- Sans `WHERE` : toutes les lignes modifiées
-- Les contraintes restent vérifiées
+- `SET` : **nouvelle valeur** de chaque colonne
+- `WHERE` : les **lignes concernées**
+- Sans `WHERE` : **toutes les lignes modifiées**
+- Les contraintes **restent vérifiées**
 
 ::right::
 
@@ -702,8 +702,8 @@ WHERE livre_id = 19
 
 <v-click>
 
-- Clé composite : les deux colonnes dans `WHERE`
-- `livre_id` seul : tous les emprunts du livre
+- Clé composite : **les deux colonnes** dans `WHERE`
+- `livre_id` seul : **tous les emprunts** du livre
 
 </v-click>
 
@@ -716,11 +716,11 @@ layout: two-cols
 
 ::left::
 
-- Supprime des lignes entières
-- `WHERE` : les lignes concernées
-- Sans `WHERE` : table vidée, structure conservée
-- Mode de suppression appliqué aux enfants
-- Irréversible
+- Supprime des **lignes entières**
+- `WHERE` : les **lignes concernées**
+- Sans `WHERE` : **table vidée**, structure conservée
+- **Mode de suppression** appliqué aux enfants
+- **Irréversible**
 
 ::right::
 
@@ -759,9 +759,9 @@ WHERE id = 9;
 
 <v-click>
 
-- `ON DELETE CASCADE` : ses emprunts disparaissent aussi
-- `DELETE` sur `auteurs` 5 : refusé, `RESTRICT`
-- `id` dans `WHERE` : une seule ligne visée
+- `ON DELETE CASCADE` : ses emprunts **disparaissent aussi**
+- `DELETE` sur `auteurs` 5 : **refusé**, `RESTRICT`
+- `id` dans `WHERE` : **une seule ligne** visée
 
 </v-click>
 
@@ -781,8 +781,8 @@ DELETE FROM emprunts
 WHERE rendu = 1;
 ```
 
-- Lignes visées inconnues
-- Condition fausse : données perdues
+- Lignes visées **inconnues**
+- Condition fausse : **données perdues**
 
 ::right::
 
@@ -797,8 +797,8 @@ DELETE FROM emprunts
 WHERE rendu = 1;
 ```
 
-- `SELECT` d'abord, même `WHERE`
-- Résultat vérifié, puis `DELETE` ou `UPDATE`
+- `SELECT` **d'abord**, même `WHERE`
+- Résultat **vérifié**, puis `DELETE` ou `UPDATE`
 
 ---
 layout: default

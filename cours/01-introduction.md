@@ -38,7 +38,7 @@ A travers le cycle de vie de la donnée :
 
 <Card title="Modélisation" color="red" footer="ModelDon · semestre 1">
 <template #icon><pixelarticons-tree /></template>
-Structurer et formaliser les données d'un domaine métier. <strong>Ce cours</strong>
+Structurer et formaliser les données d'un domaine métier. C'est ce cours.
 </Card>
 <Card title="Infrastructure" color="#6b7280" footer="InfraDon · semestre 2">
 <template #icon><pixelarticons-server /></template>
@@ -212,11 +212,11 @@ layout: two-cols
 
 ### draw.io
 
-- Diagramme E-R dans le navigateur
-- Entités, attributs, cardinalités
-- Export en image et en fichier `.drawio`
-- Rien à installer, aucun compte
-- Cours 02 et 03
+- **Diagramme E-R** dans le navigateur
+- **Entités, attributs, cardinalités**
+- Export en **image** et en **fichier** `.drawio`
+- **Rien à installer**, aucun compte
+- **Cours 02 et 03**
 
 ```mermaid {scale: 0.7}
 flowchart LR
@@ -228,10 +228,10 @@ flowchart LR
 ### SQL
 
 - **S**tructured **Q**uery **L**anguage
-- Crée les tables, insère les données
-- Interroge, croise, calcule des indicateurs
-- Exécuté par le SGBD
-- Cours 04 à 08
+- **Crée** les tables, **insère** les données
+- **Interroge, croise, calcule** des indicateurs
+- Exécuté par le **SGBD**
+- **Cours 04 à 08**
 
 ```sql
 CREATE TABLE oeuvres (
@@ -300,7 +300,7 @@ Rapidement, avec des critères précis.
 ### Définition
 
 - Données **structurées** et **persistantes**
-- Gérée par un logiciel qui garantit la cohérence
+- Gérée par un logiciel qui garantit la **cohérence**
 
 <br>
 
@@ -457,9 +457,9 @@ erDiagram
 
 <v-click>
 
-- Trois objets, trois entités
-- Un nom au pluriel par objet
-- « empruntés » n'est pas une entité
+- Trois objets, **trois entités**
+- Un **nom au pluriel** par objet
+- « empruntés » **n'est pas une entité**
 
 </v-click>
 
@@ -585,9 +585,9 @@ layout: section
 
 - Groupes de **2-3 personnes** : un·e chef·fe de projet, un ou deux architectes de données
 - Un seul domaine, du premier au dernier cours : **un musée**
-- Aucun rendu noté : les TP préparent les deux examens
-- Chaque séance applique au musée ce qui vient d'être vu
-- À l'arrivée : un modèle complet, une base, des requêtes
+- **Aucun rendu noté** : les TP préparent les deux examens
+- Chaque séance **applique au musée** ce qui vient d'être vu
+- À l'arrivée : un **modèle complet, une base, des requêtes**
 
 ---
 
@@ -612,9 +612,9 @@ Ces fichiers se téléchargent et se gardent. Ils sont votre matériel de révis
 
 Après chaque cours, chaque étudiant·e note pour soi :
 
-- Ce que j'ai compris
-- Ce qui reste flou
-- Une question que je me pose
+- Ce que j'ai **compris**
+- Ce qui reste **flou**
+- Une **question** que je me pose
 
 <Card title="En pratique">
 <template #icon><pixelarticons-message-text /></template>
@@ -681,9 +681,9 @@ class: compact
 
 > « Quels objets, quels types de données ce musée doit-il stocker ? »
 
-- Je vais prendre la casquette d'employée du musée et emettrai les besoins au fur et à mesure du semestre 
-- Le groupe en tire une liste de mots
-- Ni diagramme ni base cette semaine
+- Je vais prendre la casquette d'**employée du musée** et emettrai les besoins au fur et à mesure du semestre 
+- Le groupe en tire une **liste de mots**
+- **Ni diagramme ni base** cette semaine
 
 ::right::
 

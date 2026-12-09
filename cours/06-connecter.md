@@ -27,7 +27,7 @@ layout: default
 - `WHERE`, `BETWEEN`, `IN`, `LIKE`, `IS NULL`
 - `ORDER BY` et `LIMIT`
 - `INSERT`, `UPDATE`, `DELETE`, avec `WHERE`
-- Une seule table à la fois
+- **Une seule table** à la fois
 
 <br>
 
@@ -47,17 +47,17 @@ content: center
 
 <Card title="Interroger" footer="cours 05 · fait">
 <template #icon><pixelarticons-search /></template>
-<strong>Une table</strong> · lire, filtrer, trier, modifier ses lignes.
+Lire, filtrer, trier et modifier les lignes d'une table.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Connecter" color="#e92528" footer="cours 06 · ce cours">
 <template #icon><pixelarticons-git-merge /></template>
-<strong>Plusieurs tables</strong> · les recoller par leurs clés étrangères.
+Recoller plusieurs tables par leurs clés étrangères.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Analyser" footer="cours 07 · Analyser les données">
 <template #icon><pixelarticons-chart /></template>
-<strong>Des indicateurs</strong> · compter, sommer, regrouper les lignes.
+Compter, additionner et regrouper les lignes.
 </Card>
 
 ---
@@ -73,7 +73,7 @@ layout: two-cols
 - Rouvrir dans le container : **Reopen in Container**
 - <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque.sql" download>bibliotheque.sql</a> : structure
 - <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque-donnees.sql" download>bibliotheque-donnees.sql</a> : données
-- Base absente : la recréer avec `.read`
+- **Base absente** : la recréer avec `.read`
 
 ::right::
 
@@ -105,9 +105,9 @@ class: compact split
 
 > « Qui a emprunté quoi ? On veut des noms, pas des numéros. »
 
-- Une table par entité : le modèle sépare
-- `emprunts` : des numéros
-- `lecteurs` : les noms
+- **Une table par entité** : le modèle sépare
+- `emprunts` : **des numéros**
+- `lecteurs` : **les noms**
 
 ::right::
 
@@ -139,11 +139,11 @@ class: compact
 
 ::left::
 
-- Recolle deux tables en une seule
-- Lien : clé étrangère et clé primaire
-- `lecteur_id` d'un côté, `id` de l'autre
-- Résultat : une nouvelle table, jamais stockée
-- Tables d'origine intactes
+- **Recolle deux tables** en une seule
+- Lien : **clé étrangère et clé primaire**
+- `lecteur_id` **d'un côté**, `id` de l'autre
+- Résultat : une nouvelle table, **jamais stockée**
+- Tables d'origine **intactes**
 
 ::right::
 
@@ -163,11 +163,11 @@ layout: two-cols
 
 # Types de jointures
 
-- `A` : table du `FROM`
-- `B` : table du `JOIN`
-- `key` : colonnes reliées par `ON`
-- *excluding INNER JOIN* : lignes sans correspondance
-- `CROSS JOIN` : chaque ligne avec chaque ligne
+- `A` : **table du** `FROM`
+- `B` : **table du** `JOIN`
+- `key` : **colonnes reliées** par `ON`
+- *excluding INNER JOIN* : **lignes sans correspondance**
+- `CROSS JOIN` : **chaque ligne avec chaque ligne**
 
 ::right::
 
@@ -195,10 +195,10 @@ class: compact
 
 ::left::
 
-- Garde les lignes présentes des deux côtés
-- `ON` : colonnes communes, en rouge
-- `table.colonne` : précise la table
-- Sans correspondance : ligne absente
+- Garde les lignes **présentes des deux côtés**
+- `ON` : **colonnes communes**, en rouge
+- `table.colonne` : **précise la table**
+- Sans correspondance : **ligne absente**
 
 ::right::
 
@@ -284,9 +284,9 @@ INNER JOIN lecteurs
 
 <v-click>
 
-- Une ligne par emprunt
-- Plusieurs emprunts : le nom se répète
-- Golay, sans emprunt : absent·e
+- **Une ligne par emprunt**
+- Plusieurs emprunts : **le nom se répète**
+- Golay, sans emprunt : **absent·e**
 
 </v-click>
 
@@ -299,11 +299,11 @@ layout: two-cols
 
 ::left::
 
-- `AS` : nom court d'une table
-- Valable dans cette requête seulement
-- Nom de la table inchangé
-- `id`, `nom` : présents dans plusieurs tables
-- Sans préfixe : `ambiguous column name`
+- `AS` : **nom court** d'une table
+- Valable dans **cette requête seulement**
+- Nom de la table **inchangé**
+- `id`, `nom` : présents dans **plusieurs tables**
+- **Sans préfixe** : `ambiguous column name`
 
 ::right::
 
@@ -346,9 +346,9 @@ INNER JOIN auteurs AS a
 
 <v-click>
 
-- `l` et `a` : requête plus courte
-- `a.nom` : le nom de l'auteur·rice
-- 22 livres, 22 lignes
+- `l` et `a` : requête **plus courte**
+- `a.nom` : le **nom de l'auteur·rice**
+- 22 livres, **22 lignes**
 
 </v-click>
 
@@ -361,10 +361,10 @@ layout: two-cols
 
 ::left::
 
-- Un `INNER JOIN` par table ajoutée
-- Un `ON` par jointure
-- Table de liaison : point de départ
-- Relation N:M : deux jointures
+- Un `INNER JOIN` **par table ajoutée**
+- Un `ON` **par jointure**
+- Table de liaison : **point de départ**
+- Relation N:M : **deux jointures**
 
 ::right::
 
@@ -411,8 +411,8 @@ INNER JOIN livres AS liv
 
 <v-click>
 
-- `emprunts` relie les deux autres tables
-- Aucune colonne de `emprunts` affichée : autorisé
+- `emprunts` **relie** les deux autres tables
+- Aucune colonne de `emprunts` affichée : **autorisé**
 
 </v-click>
 
@@ -433,9 +433,9 @@ FROM livres AS l
 INNER JOIN auteurs AS a;
 ```
 
-- Chaque livre avec chaque auteur·rice
-- 22 × 11 : 242 lignes
-- Aucune erreur dans SQLite
+- **Chaque livre avec chaque auteur·rice**
+- 22 × 11 : **242 lignes**
+- **Aucune erreur** dans SQLite
 
 ::right::
 
@@ -448,9 +448,9 @@ INNER JOIN auteurs AS a
   ON l.auteur_id = a.id;
 ```
 
-- Chaque livre avec son auteur·rice
-- 22 lignes
-- Nombre de lignes : à vérifier
+- Chaque livre avec **son auteur·rice**
+- **22 lignes**
+- Nombre de lignes : **à vérifier**
 
 ---
 layout: section
@@ -468,10 +468,10 @@ class: compact
 
 ::left::
 
-- Garde toutes les lignes de la table de gauche
-- Table de gauche : celle du `FROM`
-- Sans correspondance : `NULL` à droite
-- Ordre des tables : il compte
+- Garde **toutes les lignes de la table de gauche**
+- **Table de gauche** : celle du `FROM`
+- Sans correspondance : `NULL` **à droite**
+- Ordre des tables : **il compte**
 
 ::right::
 
@@ -558,8 +558,8 @@ LEFT JOIN livres AS l
 
 <v-click>
 
-- `auteurs` à gauche : tous conservés
-- Nicolas Bouvier : `titre` à `NULL`
+- `auteurs` à gauche : **tous conservés**
+- **Nicolas Bouvier** : `titre` à `NULL`
 
 </v-click>
 
@@ -583,8 +583,8 @@ class: compact
 | Annie Ernaux | La Place |
 | Annie Ernaux | Les Années |
 
-- Auteur·rice·s 9 à 11, trois lignes
-- Nicolas Bouvier : absent
+- Auteur·rice·s 9 à 11, **trois lignes**
+- Nicolas Bouvier : **absent**
 
 ::right::
 
@@ -599,8 +599,8 @@ class: compact
 | Annie Ernaux | Les Années |
 | Nicolas Bouvier | `NULL` |
 
-- Mêmes auteur·rice·s, quatre lignes
-- Nicolas Bouvier : conservé
+- Mêmes auteur·rice·s, **quatre lignes**
+- Nicolas Bouvier : **conservé**
 
 ---
 layout: two-cols
@@ -611,10 +611,10 @@ layout: two-cols
 
 ::left::
 
-- `LEFT JOIN`, puis filtre sur le `NULL`
-- Colonne testée : celle de la table de droite
-- Colonne obligatoire : `NULL` signifie « aucune ligne »
-- `= NULL` ne marche pas : `IS NULL`
+- `LEFT JOIN`, puis **filtre sur le** `NULL`
+- Colonne testée : celle de la **table de droite**
+- **Colonne obligatoire** : `NULL` signifie « aucune ligne »
+- `= NULL` **ne marche pas** : `IS NULL`
 
 ::right::
 
@@ -659,8 +659,8 @@ WHERE e.lecteur_id IS NULL;
 
 <v-click>
 
-- `lecteurs` à gauche : tout le monde gardé
-- Une seule ligne : Maé Golay
+- `lecteurs` à gauche : **tout le monde gardé**
+- **Une seule ligne** : Maé Golay
 
 </v-click>
 
@@ -680,10 +680,10 @@ class: compact
 
 ::left::
 
-- Garde toutes les lignes de la table de droite
-- Table de droite : celle du `JOIN`
-- Sans correspondance : `NULL` à gauche
-- `WHERE a.id IS NULL` : droite sans correspondance
+- Garde **toutes les lignes de la table de droite**
+- **Table de droite** : celle du `JOIN`
+- Sans correspondance : `NULL` **à gauche**
+- `WHERE a.id IS NULL` : **droite sans correspondance**
 
 ::right::
 
@@ -771,9 +771,9 @@ WHERE l.id IS NULL;
 
 <v-click>
 
-- `rayons` à droite : tous conservés
-- `l.id` à `NULL` : aucun livre
-- Résultat : rayon 4, étagère 1
+- `rayons` à droite : **tous conservés**
+- `l.id` à `NULL` : **aucun livre**
+- Résultat : **rayon 4**, étagère 1
 
 </v-click>
 
@@ -787,9 +787,9 @@ class: compact
 
 ::left::
 
-- Garde toutes les lignes des deux tables
-- Sans correspondance : `NULL` de l'autre côté
-- `WHERE a.id IS NULL OR b.id IS NULL` : sans correspondance
+- Garde **toutes les lignes des deux tables**
+- Sans correspondance : `NULL` **de l'autre côté**
+- `WHERE a.id IS NULL OR b.id IS NULL` : **sans correspondance**
 
 ::right::
 
@@ -879,9 +879,9 @@ WHERE l.id IS NULL
 
 <v-click>
 
-- Trois livres sans rayon
-- Un rayon sans livre
-- Résultat : quatre lignes
+- **Trois livres** sans rayon
+- **Un rayon** sans livre
+- Résultat : **quatre lignes**
 
 </v-click>
 
@@ -900,10 +900,10 @@ layout: two-cols
 
 ::left::
 
-- Requête imbriquée dans une autre requête
-- Toujours entre parenthèses
-- Clauses possibles : `SELECT`, `FROM`, `WHERE`
-- Une seule valeur : comparaison avec `=`, `>`, `<`
+- **Requête imbriquée** dans une autre requête
+- Toujours **entre parenthèses**
+- **Clauses possibles** : `SELECT`, `FROM`, `WHERE`
+- **Une seule valeur** : comparaison avec `=`, `>`, `<`
 
 ::right::
 
@@ -954,9 +954,9 @@ WHERE nb_pages > (SELECT nb_pages
 
 <v-click>
 
-- Le nombre de pages n'est pas donné
-- Sous-requête : 600
-- Résultat : deux livres
+- Le nombre de pages **n'est pas donné**
+- Sous-requête : **600**
+- Résultat : **deux livres**
 
 </v-click>
 
@@ -969,10 +969,10 @@ layout: two-cols
 
 ::left::
 
-- `IN` : la valeur est dans la liste
-- `NOT IN` : la valeur n'est pas dans la liste
-- Liste écrite à la main, ou sous-requête
-- Une seule colonne dans la sous-requête
+- `IN` : la valeur **est dans la liste**
+- `NOT IN` : la valeur **n'est pas dans la liste**
+- Liste écrite **à la main**, ou **sous-requête**
+- **Une seule colonne** dans la sous-requête
 
 ::right::
 
@@ -1020,9 +1020,9 @@ WHERE id NOT IN (SELECT livre_id
 
 <v-click>
 
-- Sous-requête : les livres empruntés
-- `NOT IN` : tous les autres
-- Résultat : cinq livres
+- Sous-requête : les **livres empruntés**
+- `NOT IN` : **tous les autres**
+- Résultat : **cinq livres**
 
 </v-click>
 
@@ -1041,11 +1041,11 @@ layout: two-cols
 
 ::left::
 
-- Table temporaire nommée, utilisable dans une requête
-- Meilleure lisibilité du code
-- Évite la répétition de sous-requêtes
-- Peut être référencée plusieurs fois
-- Plusieurs CTE : un seul `WITH`, une virgule
+- **Table temporaire nommée**, utilisable dans une requête
+- Meilleure **lisibilité** du code
+- Évite la **répétition** de sous-requêtes
+- Peut être référencée **plusieurs fois**
+- Plusieurs CTE : **un seul** `WITH`, une virgule
 
 ::right::
 
@@ -1109,8 +1109,8 @@ INNER JOIN lecteurs AS lec
 
 <v-click>
 
-- `en_cours` : un nom pour une étape
-- La suite se lit comme une table
+- `en_cours` : **un nom pour une étape**
+- La suite se lit **comme une table**
 
 </v-click>
 
@@ -1156,8 +1156,8 @@ INNER JOIN en_cours
 
 <v-click>
 
-- Deux étapes nommées, puis une jointure
-- Résultat : deux livres
+- **Deux étapes nommées**, puis une jointure
+- Résultat : **deux livres**
 
 </v-click>
 

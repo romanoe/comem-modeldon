@@ -24,12 +24,12 @@ layout: default
 
 # Cours précédent
 
-- Le modèle relationnel, et les trois niveaux de modèle
+- Le **modèle relationnel**, et les **trois niveaux** de modèle
 
-- Entité forte, entité faible, entité associative
-- Attribut simple, composé, dérivé, et son type
-- Contraintes `PK`, `NOT NULL`, `UNIQUE`
-- Relations nommées et cardinalités `0..1`, `1`, `0..*`, `1..*`
+- **Entité forte, entité faible, entité associative**
+- **Attribut simple, composé, dérivé**, et son type
+- **Contraintes** `PK`, `NOT NULL`, `UNIQUE`
+- **Relations nommées** et **cardinalités** `0..1`, `1`, `0..*`, `1..*`
 
 <br> 
 
@@ -49,17 +49,17 @@ content: center
 
 <Card title="Conceptuel" footer="cours 02 · fait">
 <template #icon><pixelarticons-lightbulb /></template>
-<strong>MCD</strong> · ce que dit le métier : entités, attributs, relations.
+Le MCD décrit le métier : entités, attributs et relations.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Logique" color="#e92528" footer="cours 03 · ce cours">
 <template #icon><pixelarticons-layout /></template>
-<strong>MLD</strong> · la traduction en tables, avec clés étrangères, vérifiée par la normalisation.
+Le MLD traduit ce modèle en tables, puis la normalisation vérifie le découpage.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Physique" footer="cours 04 · Modèle physique">
 <template #icon><pixelarticons-database /></template>
-<strong>MPD</strong> · l'implémentation dans un SGBD précis : types SQLite, contraintes, clés étrangères.
+Le MPD l'écrit pour un SGBD précis : types SQLite, contraintes, clés étrangères.
 </Card>
 
 ---
@@ -79,10 +79,10 @@ layout: two-cols
 
 - Traduit le diagramme **conceptuel** en **tables**
 
-- Reste indépendant du SGBD
+- Reste **indépendant du SGBD**
 - Garantit la **cohérence** des liens
 - Sert de **langue commune** au développement
-- Prépare le modèle physique (MPD - cours 04)
+- Prépare le **modèle physique** (MPD - cours 04)
 
 ::right::
 
@@ -114,7 +114,7 @@ layout: two-cols
 
 - Identifie une ligne et une seule (**identifiant**)
 
-- Jamais vide (`NOT NULL`), jamais répétée (`UNIQUE`)
+- **Jamais vide** (`NOT NULL`), **jamais répétée** (`UNIQUE`)
 
 ::right::
 
@@ -133,9 +133,9 @@ layout: two-cols
 
 ::left::
 
-- Colonne qui porte la clé primaire d'une autre table
-- Elle matérialise le lien entre deux tables
-- Nom suffixé en `_id`
+- Colonne qui porte la **clé primaire d'une autre table**
+- Elle matérialise le **lien** entre deux tables
+- Nom **suffixé** en `_id`
 
 ::right::
 
@@ -160,8 +160,8 @@ layout: two-cols
 
 ::left::
 
-- Un bout `1`, l'autre `0..*` ou `1..*`
-- La table du côté `0..*` reçoit la clé
+- **Un bout** `1`, l'autre `0..*` ou `1..*`
+- La table du côté `0..*` **reçoit la clé**
 
 
 ::right::
@@ -198,8 +198,8 @@ Quelle table reçoit la clé étrangère ?
   alt="La table commandes et sa clé étrangère client_id"
 />
 
-- Le bout `0..*` est du côté des commandes
-- `client_id` y pointe vers `clients`
+- Le bout `0..*` est du **côté des commandes**
+- `client_id` y **pointe** vers `clients`
 
  
 
@@ -213,9 +213,9 @@ layout: two-cols
 ::left::
 
 - `0..*` ou `1..*` aux **deux** bouts
-- Aucune des deux tables ne peut porter la clé
+- **Aucune des deux tables** ne peut porter la clé
 - Une **table de liaison** naît entre elles
-- Elle porte une `FK` vers chacune
+- Elle porte une `FK` vers **chacune**
 
 ::right::
 
@@ -234,8 +234,8 @@ layout: two-cols
 
 ::left::
 
-- Une ligne par couple de colonne relié
-- Deux `FK`, une vers chaque table
+- **Une ligne par couple** de colonne relié
+- **Deux** `FK`, une vers chaque table
 - Le couple de colonnes ne se répète pas (**clé composite**)
 
 <Card color="#6b7280" tag="note" title="Entité associative">
@@ -278,8 +278,8 @@ Combien de tables pour ces deux entités ?
   alt="La table de liaison inscriptions"
 />
 
-- Trois tables : `etudiants`, `cours`, `inscriptions`
-- La note ou la date tiennent dans la liaison
+- **Trois tables** : `etudiants`, `cours`, `inscriptions`
+- La note ou la date tiennent dans la **liaison**
 
 
 
@@ -315,8 +315,8 @@ Le type de (1:N, N:M) fixe la contrainte
 | 1 | Germinal | 3 | 4 |
 | 2 | Cosmos | 5 | NULL |
 
-- `auteur_id` : bout `1`, toujours rempli
-- `rayon_id` : bout `0..1`, vide permis
+- `auteur_id` : bout `1`, **toujours rempli**
+- `rayon_id` : bout `0..1`, **vide permis**
 
 ---
 layout: section
@@ -356,7 +356,7 @@ class: compact
 ::title::
 # Première forme normale (1NF)
 
-- Une seule valeur par case : ni liste, ni colonnes numérotées
+- **Une seule valeur par case** : ni liste, ni colonnes numérotées
 
 ::left::
 
@@ -369,7 +369,7 @@ class: compact
 | 1 | Germinal | roman, social |
 | 2 | La Peste | roman |
 
-- Deux valeurs dans une case
+- **Deux valeurs** dans une case
 <pixelarticons-arrow-right class="text-1xl self-center" />Compter les romans : impossible
 
 ::right::
@@ -384,9 +384,9 @@ class: compact
 | 1 | Germinal | social |
 | 2 | La Peste | roman |
 
-- Une valeur par ligne
-- Clé composite : le couple `id`, `genre`
-- `titre` se répète : 2NF
+- **Une valeur par ligne**
+- **Clé composite** : le couple `id`, `genre`
+- `titre` se répète : **2NF**
 
 ---
 layout: two-cols
@@ -409,7 +409,7 @@ class: compact
 
 <v-click>
 
-- Une liste de cours dans une case
+- Une **liste de cours** dans une case
  <pixelarticons-arrow-right class="text-1xl self-center" />Retirer un cours : réécrire la case
 
 </v-click>
@@ -428,8 +428,8 @@ class: compact
 | 1 | Martin | anglais |
 | 2 | Rossi | maths |
 
-- Une valeur par ligne
-- `nom` se répète : 2NF
+- **Une valeur par ligne**
+- `nom` se répète : **2NF**
 
 </v-click>
 
@@ -455,8 +455,8 @@ class: compact split
 | 1 | social | Germinal |
 | 2 | roman | La Peste |
 
-- Clé : le couple `id`, `genre`
-- `titre` ne dépend que de `id`
+- **Clé** : le couple `id`, `genre`
+- `titre` **ne dépend que de** `id`
 
 ::right::
 
@@ -477,8 +477,8 @@ class: compact split
 | 1 | social |
 | 2 | roman |
 
-- `titre` écrit une fois par livre
-- `livre_genres` garde le couple
+- `titre` écrit **une fois par livre**
+- `livre_genres` **garde le couple**
 
 ---
 layout: two-cols
@@ -502,8 +502,8 @@ class: compact
 
 <v-click>
 
-- Clé : le couple de colonnes `etudiant_id`, `cours_id`
-- `enseignant` ne dépend que de `cours_id`
+- **Clé** : le couple de colonnes `etudiant_id`, `cours_id`
+- `enseignant` **ne dépend que de** `cours_id`
 
 </v-click>
 
@@ -528,8 +528,8 @@ class: compact
 | 1 | maths | Dubois |
 | 2 | anglais | Keller |
 
-- `enseignant` rejoint `cours`
-- `inscriptions` garde la note du couple
+- `enseignant` **rejoint** `cours`
+- `inscriptions` **garde la note** du couple
 
 </v-click>
 
@@ -555,8 +555,8 @@ Chaque colonne dépend **seulement** de la clé, d'aucune autre colonne
 | 2 | La Peste | 4 | 1 |
 | 3 | Cosmos | 6 | 2 |
 
-- `etage` dépend de `rayon_id`
-- Rayon déplacé : chaque livre à corriger
+- `etage` **dépend de** `rayon_id`
+- Rayon déplacé : **chaque livre à corriger**
 
 ::right::
 
@@ -577,8 +577,8 @@ Chaque colonne dépend **seulement** de la clé, d'aucune autre colonne
 | 4 | Romans | 1 |
 | 6 | Sciences | 2 |
 
-- `etage` rejoint `rayons`
-- Écrit une seule fois par rayon
+- `etage` **rejoint** `rayons`
+- Écrit **une seule fois** par rayon
 
 ---
 layout: two-cols
@@ -602,8 +602,8 @@ class: compact
 
 <v-click>
 
-- `ville` dépend de `npa`
-- Une faute de frappe : deux villes
+- `ville` **dépend de** `npa`
+- Une faute de frappe : **deux villes**
 
 </v-click>
 
@@ -628,8 +628,8 @@ class: compact
 | 1 | 1400 | Yverdon |
 | 2 | 1003 | Lausanne |
 
-- `localite_id` : clé étrangère vers `localites`
-- `npa` et `ville` écrits une seule fois
+- `localite_id` : **clé étrangère** vers `localites`
+- `npa` et `ville` écrits **une seule fois**
 
 </v-click>
 
@@ -672,7 +672,7 @@ class: compact split
 | 3 | Cosmos | À réparer |
 | 4 | Nana | Bon état |
 
-- Un même état, quatre orthographes
+- Un même état, **quatre orthographes**
 <pixelarticons-arrow-right class="text-1xl self-center" />
 Compter les livres en bon état : impossible
 
@@ -696,8 +696,8 @@ Compter les livres en bon état : impossible
 | 1 | bon |
 | 2 | à réparer |
 
-- Une table de référence
-- Chaque valeur saisie une seule fois
+- Une **table de référence**
+- Chaque valeur saisie **une seule fois**
 
 ---
 layout: default

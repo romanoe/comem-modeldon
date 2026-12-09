@@ -24,17 +24,17 @@ layout: default
 
 # Cours précédent
 
-- `CREATE INDEX` : accélérer la recherche sur une colonne
+- `CREATE INDEX` : **accélérer la recherche** sur une colonne
 - `EXPLAIN QUERY PLAN` : `SCAN` ou `SEARCH`
-- Clé étrangère : index à poser soi-même
-- Coût d'un index : écritures, taille du fichier
-- Dénormalisation : après la mesure, jamais par confort
+- Clé étrangère : **index à poser** soi-même
+- **Coût d'un index** : écritures, taille du fichier
+- **Dénormalisation** : après la mesure, jamais par confort
 
 <br>
 
 <Card title="Aujourd'hui" color="#e92528">
 <template #icon><pixelarticons-braces /></template>
-Au-delà du tableau : formes de données, formats d'échange CSV et JSON, imbrication ou référence. Puis importer, lire et produire avec SQLite.
+Au-delà du tableau : formes de données, formats d'échange CSV, JSON, XML et YAML, imbrication ou référence. Puis importer, lire et produire avec SQLite.
 </Card>
 
 ---
@@ -48,17 +48,17 @@ content: center
 
 <Card title="Optimiser" footer="cours 08 · fait">
 <template #icon><pixelarticons-zap /></template>
-<strong>Des requêtes rapides</strong> · index et plan d'exécution.
+Accélérer les requêtes avec des index, et le vérifier.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Semi-structuré" color="#e92528" footer="cours 09 · ce cours">
 <template #icon><pixelarticons-braces /></template>
-<strong>Au-delà du tableau</strong> · CSV, JSON et documents.
+Échanger des données en CSV, JSON, XML ou YAML.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Examen final" footer="janvier-février">
 <template #icon><pixelarticons-check /></template>
-<strong>Tout le semestre</strong> · sur papier, cours 01 à 09.
+Sur papier, sur l'ensemble des cours 01 à 09.
 </Card>
 
 ---
@@ -74,7 +74,7 @@ layout: two-cols
 - <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque.sql" download>bibliotheque.sql</a> : structure
 - <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque-donnees.sql" download>bibliotheque-donnees.sql</a> : données
 - <a href="https://comem-modeldon.onrender.com/exercices/acquisitions.csv" download>acquisitions.csv</a> : livres à importer
-- Base absente : la recréer avec `.read`
+- **Base absente** : la recréer avec `.read`
 
 ::right::
 
@@ -102,15 +102,15 @@ align: stretch
 
 <Card title="Structurée">
 <template #icon><pixelarticons-table /></template>
-<strong>Schéma fixé d'avance</strong> · tables SQL, une colonne par champ.
+Des tables SQL, dont les colonnes sont fixées avant la saisie.
 </Card>
 <Card title="Semi-structurée" color="#e92528">
 <template #icon><pixelarticons-braces /></template>
-<strong>Structure dans la donnée</strong> · JSON, XML, YAML, champs variables.
+La structure voyage avec la donnée, comme en JSON, XML ou YAML.
 </Card>
 <Card title="Non structurée">
 <template #icon><pixelarticons-article /></template>
-<strong>Aucune structure exploitable</strong> · texte libre, image, son.
+Du texte libre, des images, du son : rien à interroger directement.
 </Card>
 
 ---
@@ -122,10 +122,10 @@ layout: two-cols
 
 ::left::
 
-- Structure portée par la donnée elle-même
-- Champs variables d'une fiche à l'autre
-- Aucun schéma imposé à l'avance
-- Valeurs imbriquées possibles
+- Structure **portée par la donnée** elle-même
+- **Champs variables** d'une fiche à l'autre
+- **Aucun schéma** imposé à l'avance
+- Valeurs **imbriquées** possibles
 
 ::right::
 
@@ -177,9 +177,9 @@ Combien de colonnes ajouter à `livres` ?
 
 <v-click>
 
-- Une colonne par champ possible
-- Beaucoup de cases vides
-- Nouveau format : `ALTER TABLE`
+- **Une colonne par champ** possible
+- Beaucoup de **cases vides**
+- **Nouveau format** : `ALTER TABLE`
 
 </v-click>
 
@@ -198,11 +198,13 @@ layout: two-cols
 
 ::left::
 
-- CSV : une ligne par fiche, valeurs séparées par virgules
-- JSON : objets et tableaux, échange entre applications
-- XML : balises ouvrantes et fermantes
-- YAML : indentation, fichiers de configuration
-- JSON, XML, YAML : un même arbre
+- **CSV** : une ligne par fiche, valeurs séparées par virgules
+- **JSON** : objets et tableaux, échange entre applications
+- **XML** : balises ouvrantes et fermantes
+- **YAML** : indentation, fichiers de configuration
+
+<br/>
+ <pixelarticons-arrow-right /> JSON, XML, YAML :<b>un même arbre</b>
 
 ::right::
 
@@ -231,10 +233,10 @@ layout: two-cols
 ::left::
 
 - **C**omma-**S**eparated **V**alues : du texte
-- Première ligne : noms des colonnes
-- Une valeur par case, aucune imbrication
-- Aucun type : tout est texte
-- Export de tableur, échange entre logiciels
+- Première ligne : **noms des colonnes**
+- Une valeur par case, **aucune imbrication**
+- **Aucun type** : tout est texte
+- **Export de tableur**, échange entre logiciels
 
 ::right::
 
@@ -256,11 +258,11 @@ layout: two-cols
 
 ::left::
 
-- `.import --csv` : fichier, puis table
-- Table absente : créée, colonnes `TEXT`
-- Table existante : ses types s'appliquent
-- `--skip 1` : ignore la ligne d'en-tête
-- `typeof(colonne)` : type de la valeur stockée
+- `.import --csv` : **fichier, puis table**
+- Table absente : **créée**, colonnes `TEXT`
+- Table existante : **ses types s'appliquent**
+- `--skip 1` : **ignore la ligne d'en-tête**
+- `typeof(colonne)` : **type de la valeur stockée**
 
 ::right::
 
@@ -306,32 +308,26 @@ Le Rouge et le Noir|650
 
 <v-click>
 
-- `pages` importé en `TEXT` : comparaison de textes
-- `'1500' < '500'`, comme dans un dictionnaire
-- Correction : table typée d'abord, puis `--skip 1`
+- `pages` importé en `TEXT` : **comparaison de textes**
+- `'1500' < '500'`, comme dans un **dictionnaire**
+- Correction : **table typée d'abord**, puis `--skip 1`
 
 </v-click>
-
----
-layout: section
----
-
-# Format JSON
 
 ---
 layout: two-cols
 ---
 
 ::title::
-# JSON
+# Format JSON
 
 ::left::
 
 - **J**ava**S**cript **O**bject **N**otation : du texte
-- Objet `{ }` : paires clé et valeur
-- Tableau `[ ]` : liste ordonnée de valeurs
-- Clé et texte entre guillemets doubles
-- Valeur : texte, nombre, `true`, `false`, `null`, objet, tableau
+- Objet `{ }` : **paires clé et valeur**
+- Tableau `[ ]` : **liste ordonnée** de valeurs
+- Clé et texte entre **guillemets doubles**
+- **Valeur** : texte, nombre, `true`, `false`, `null`, objet, tableau
 
 ::right::
 
@@ -383,9 +379,9 @@ Quel document JSON ?
 
 <v-click>
 
-- Relation 1:N : objet imbriqué
-- Relation N:M : tableau
-- Une fiche, un document, aucune jointure
+- Relation 1:N : **objet imbriqué**
+- Relation N:M : **tableau**
+- Une fiche, un document, **aucune jointure**
 
 </v-click>
 
@@ -394,7 +390,7 @@ layout: two-cols
 ---
 
 ::title::
-# Erreurs de syntaxe
+# Erreurs de syntaxe JSON
 
 ::left::
 
@@ -407,9 +403,9 @@ layout: two-cols
 }
 ```
 
-- Clé sans guillemets
-- Apostrophes autour du texte
-- Virgule après la dernière valeur
+- Clé **sans guillemets**
+- **Apostrophes** autour du texte
+- Virgule après la **dernière valeur**
 
 ::right::
 
@@ -422,9 +418,156 @@ layout: two-cols
 }
 ```
 
-- Guillemets doubles partout
-- Virgule entre les valeurs seulement
-- `json_valid(texte)` : `1` si valide, sinon `0`
+- **Guillemets doubles** partout
+- Virgule **entre les valeurs** seulement
+- `json_valid(texte)` : `1` **si valide**, sinon `0`
+
+---
+layout: two-cols
+---
+
+::title::
+# Format XML
+
+::left::
+
+- e**X**tensible **M**arkup **L**anguage : du texte
+- **Élément** : balise ouvrante `<x>`, balise fermante `</x>`
+- **Attribut** : `nom="valeur"` dans la balise ouvrante
+- **Un seul élément racine** pour tout le document
+- **Aucun type** : tout est texte
+
+::right::
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<racine>
+  <element>valeur</element>
+  <element attribut="valeur">texte</element>
+  <parent>
+    <enfant>valeur</enfant>
+    <enfant>valeur</enfant>
+  </parent>
+  <vide />
+</racine>
+```
+
+---
+layout: two-cols
+---
+
+::title::
+# Exemple : *livres* en XML
+
+::left::
+
+### Besoins
+
+> « Le réseau des bibliothèques échange ses notices en XML. Il attend celle de *Notre-Dame de Paris* : titre, année, auteur et genres. »
+
+### Question
+
+Quel document XML ?
+
+::right::
+
+<v-click>
+
+```xml
+<livre annee="1831">
+  <titre>Notre-Dame de Paris</titre>
+  <auteur>
+    <nom>Victor Hugo</nom>
+    <naissance>1802-02-26</naissance>
+  </auteur>
+  <genres>
+    <genre>roman</genre>
+    <genre>historique</genre>
+  </genres>
+</livre>
+```
+
+</v-click>
+
+<v-click>
+
+- Relation 1:N : **élément imbriqué**
+- Relation N:M : **élément répété**
+- **Même arbre** que le JSON, chaque nom écrit deux fois
+
+</v-click>
+
+---
+layout: two-cols
+---
+
+::title::
+# Format YAML
+
+::left::
+
+- **Y**AML **A**in't **M**arkup **L**anguage : du texte
+- Paire `cle: valeur`, **une espace après les deux-points**
+- **Indentation en espaces** : imbrication
+- Tiret `-` : **un élément de liste**
+- `#` : **commentaire**, absent du JSON
+
+::right::
+
+```yaml
+# commentaire
+cle_texte: valeur
+cle_nombre: 12.5
+cle_booleen: true
+cle_vide: null
+cle_objet:
+  cle: valeur
+cle_liste:
+  - a
+  - b
+```
+
+---
+layout: two-cols
+---
+
+::title::
+# Exemple : réglages des prêts
+
+::left::
+
+### Besoins
+
+> « L'application de prêt lit ses réglages dans un fichier : durée du prêt, nombre maximum d'emprunts, prolongation autorisée, rayons ouverts le samedi. »
+
+### Question
+
+Quel fichier YAML ?
+
+::right::
+
+<v-click>
+
+```yaml
+# Réglages des prêts
+pret:
+  duree_jours: 21
+  max_emprunts: 5
+  prolongation: true
+rayons_samedi:
+  - romans
+  - jeunesse
+```
+
+</v-click>
+
+<v-click>
+
+- Objet : **clés indentées** sous `pret`
+- Liste : **un tiret par valeur**
+- **Fichier de configuration**, lu et modifié à la main
+
+</v-click>
 
 ---
 layout: section
@@ -466,8 +609,8 @@ layout: two-cols
   "auteur": { "nom": "E. Zola" } }
 ```
 
-- Auteur copié dans chaque livre
-- Deux orthographes : l'anomalie du cours 03
+- Auteur **copié dans chaque livre**
+- **Deux orthographes** : l'anomalie du cours 03
 
 ::right::
 
@@ -481,29 +624,8 @@ layout: two-cols
   "auteur_id": 5 }
 ```
 
-- Une référence, un seul nom à corriger
-- Prix : lecture en deux temps
-
----
-layout: grid
-cols: 3
-align: stretch
----
-
-# Choix d'un format
-
-<Card title="Relationnel" color="#16a34a">
-<template #icon><pixelarticons-database /></template>
-Données liées, contraintes, indicateurs. <strong>Le choix par défaut</strong>.
-</Card>
-<Card title="Format d'échange" color="#16a34a">
-<template #icon><pixelarticons-arrow-right /></template>
-CSV ou JSON : export, envoi vers une application. <strong>Le bon usage</strong>.
-</Card>
-<Card title="Colonne JSON" color="#d97706">
-<template #icon><pixelarticons-braces /></template>
-Champs variables, rarement filtrés, dans une table. <strong>À réserver à ce cas</strong>.
-</Card>
+- **Une référence**, un seul nom à corriger
+- Prix : lecture en **deux temps**
 
 ---
 layout: section
@@ -520,11 +642,11 @@ layout: two-cols
 
 ::left::
 
-- Type `TEXT` : SQLite stocke le texte
-- `CHECK (json_valid(...))` : refuse un JSON invalide
-- `->>` : extrait une valeur
-- `$.cle` : chemin de la clé
-- `$.cle[0]` : premier élément d'un tableau
+- Type `TEXT` : **SQLite stocke le texte**
+- `CHECK (json_valid(...))` : **refuse un JSON invalide**
+- `->>` : **extrait une valeur**
+- `$.cle` : **chemin de la clé**
+- `$.cle[0]` : **premier élément** d'un tableau
 
 ::right::
 
@@ -581,8 +703,8 @@ WHERE details ->> '$.format' = 'audio';
 
 <v-click>
 
-- Une seule colonne pour tous les formats
-- Nouveau format : aucun `ALTER TABLE`
+- **Une seule colonne** pour tous les formats
+- Nouveau format : **aucun** `ALTER TABLE`
 
 </v-click>
 
@@ -595,10 +717,10 @@ layout: two-cols
 
 ::left::
 
-- Plan : `SCAN`, parcours complet
-- Aucune `FK`, aucun `NOT NULL` dans le document
-- Clé mal orthographiée : aucune erreur, résultat vide
-- Champ souvent filtré : une vraie colonne
+- Plan : `SCAN`, **parcours complet**
+- **Aucune** `FK`, aucun `NOT NULL` dans le document
+- Clé mal orthographiée : **aucune erreur**, résultat vide
+- Champ souvent filtré : **une vraie colonne**
 
 ::right::
 
@@ -624,10 +746,10 @@ layout: two-cols
 
 ::left::
 
-- `json_object` : clé, valeur, clé, valeur
-- `json_group_array` : agrège les lignes en tableau
-- `json_group_array` : avec `GROUP BY`
-- Résultat : du texte JSON
+- `json_object` : **clé, valeur, clé, valeur**
+- `json_group_array` : **agrège les lignes en tableau**
+- `json_group_array` : **avec** `GROUP BY`
+- Résultat : du **texte JSON**
 
 ::right::
 
@@ -637,10 +759,12 @@ SELECT json_object(
   'cle_2', colonne_2
 )
 FROM nom_table;
+-- {"cle_1":"valeur","cle_2":12}
 
 SELECT json_group_array(colonne)
 FROM nom_table
 GROUP BY autre_colonne;
+-- ["valeur_1","valeur_2"]
 ```
 
 ---
@@ -659,6 +783,14 @@ layout: two-cols
 ### Question
 
 Quelle requête ?
+
+<v-click at="2">
+
+- **Jointure d'abord**, comme au cours 06
+- **Une ligne, un objet**
+- SQLite l'affiche sur **une seule ligne**
+
+</v-click>
 
 ::right::
 
@@ -680,9 +812,13 @@ WHERE l.id = 1;
 
 <v-click>
 
-- Jointure d'abord, comme au cours 06
-- Une ligne, un objet
-- `{"titre":"Notre-Dame de Paris","annee":1831,...}`
+```json
+{
+  "titre": "Notre-Dame de Paris",
+  "annee": 1831,
+  "auteur": "Victor Hugo"
+}
+```
 
 </v-click>
 
@@ -702,6 +838,13 @@ layout: two-cols
 ### Question
 
 Quelle requête, pour un seul document ?
+
+<v-click at="2">
+
+- `GROUP BY` : **une ligne par auteur·rice**
+- **Tableau imbriqué** dans l'objet
+
+</v-click>
 
 ::right::
 
@@ -723,9 +866,13 @@ GROUP BY a.id, a.nom;
 
 <v-click>
 
-- `GROUP BY` : une ligne par auteur·rice
-- Tableau imbriqué dans l'objet
-- `"livres":["L'Assommoir","Au Bonheur des Dames","Germinal"]`
+```json
+{
+  "auteur": "Émile Zola",
+  "livres": ["L'Assommoir",
+    "Au Bonheur des Dames", "Germinal"]
+}
+```
 
 </v-click>
 
@@ -739,6 +886,8 @@ layout: default
 |---|---|
 | `.import --csv` | Import d'un fichier CSV |
 | `typeof` | Type de la valeur stockée |
+| Balises `<x>` et `</x>` | Structure d'un document XML |
+| `cle: valeur`, indentation | Structure d'un document YAML |
 | Objet `{ }`, tableau `[ ]` | Structure d'un document JSON |
 | `json_valid` | Contrôle de la syntaxe |
 | `->>` et `$.cle` | Lecture d'une valeur |
@@ -754,19 +903,19 @@ layout: two-cols
 
 ::left::
 
-- 50 % de la note
-- 28 janvier
-- Format papier
-- Questions ouvertes et QCM
+- **50 %** de la note
+- **28 janvier**
+- Format **papier**
+- **Questions ouvertes et QCM**
 
 ::right::
 
 ### Matière
 
-- Modélisation : cours 01 à 04
-- SQL : cours 05 à 07
-- Optimisation : cours 08
-- Semi-structuré : cours 09
+- **Modélisation** : cours 01 à 04
+- **SQL** : cours 05 à 07
+- **Optimisation** : cours 08
+- **Semi-structuré** : cours 09
 
 ---
 layout: grid
@@ -778,15 +927,15 @@ align: stretch
 
 <Card title="Import et nettoyage" footer="Infradon · cours 02">
 <template #icon><pixelarticons-download /></template>
-<strong>CSV de terrain</strong> · staging, rejets, import rejouable.
+Importer de vrais CSV, écarter les lignes fautives, rejouer l'import.
 </Card>
 <Card title="JSONB" footer="Infradon · cours 05">
 <template #icon><pixelarticons-braces /></template>
-<strong>JSON dans PostgreSQL</strong> · stocké en binaire, indexé.
+Le JSON de PostgreSQL, stocké en binaire et indexable.
 </Card>
 <Card title="NoSQL" footer="Infradon · cours 05">
 <template #icon><pixelarticons-database /></template>
-<strong>Au-delà des tables</strong> · document, clé-valeur, graphe.
+Des bases orientées document, clé-valeur ou graphe.
 </Card>
 
 ---

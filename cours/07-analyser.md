@@ -23,11 +23,11 @@ layout: default
 
 # Cours précédent
 
-- `INNER JOIN` : lignes présentes des deux côtés
-- `LEFT JOIN`, `RIGHT JOIN`, `FULL OUTER JOIN` : lignes sans correspondance
-- Alias de table et plusieurs jointures
-- Sous-requêtes, `IN` et `NOT IN`
-- CTE : `WITH`, requêtes intermédiaires nommées
+- `INNER JOIN` : **lignes présentes des deux côtés**
+- `LEFT JOIN`, `RIGHT JOIN`, `FULL OUTER JOIN` : **lignes sans correspondance**
+- **Alias de table** et **plusieurs jointures**
+- **Sous-requêtes**, `IN` et `NOT IN`
+- CTE : `WITH`, **requêtes intermédiaires nommées**
 
 <br>
 
@@ -47,17 +47,17 @@ content: center
 
 <Card title="Connecter" footer="cours 06 · fait">
 <template #icon><pixelarticons-git-merge /></template>
-<strong>Plusieurs tables</strong> · les recoller par leurs clés étrangères.
+Recoller plusieurs tables par leurs clés étrangères.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Analyser" color="#e92528" footer="cours 07 · ce cours">
 <template #icon><pixelarticons-chart /></template>
-<strong>Des indicateurs</strong> · compter, sommer, regrouper les lignes.
+Compter, additionner et regrouper les lignes.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Optimiser" footer="cours 08 · Indexer et optimiser">
 <template #icon><pixelarticons-zap /></template>
-<strong>Des requêtes rapides</strong> · index et plan d'exécution.
+Accélérer les requêtes avec des index, et le vérifier.
 </Card>
 
 ---
@@ -73,7 +73,7 @@ layout: two-cols
 - Rouvrir dans le container : **Reopen in Container**
 - <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque.sql" download>bibliotheque.sql</a> : structure
 - <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque-donnees.sql" download>bibliotheque-donnees.sql</a> : données
-- Base absente : la recréer avec `.read`
+- **Base absente** : la recréer avec `.read`
 
 ::right::
 
@@ -105,9 +105,9 @@ class: compact split
 
 > « Combien de livres sortent ? Combien ne sont pas revenus ? »
 
-- Une valeur qui résume plusieurs lignes
-- Calculé au moment de la question
-- Jamais stocké : attribut dérivé, cours 02
+- Une valeur qui **résume plusieurs lignes**
+- **Calculé** au moment de la question
+- **Jamais stocké** : attribut dérivé, cours 02
 
 ::right::
 
@@ -145,11 +145,11 @@ layout: two-cols
 
 ::left::
 
-- Plusieurs lignes, une seule valeur
-- `COUNT` : nombre de lignes
-- `SUM`, `AVG` : somme, moyenne
-- `MIN`, `MAX` : plus petite, plus grande valeur
-- `ROUND(valeur, n)` : arrondi à `n` décimales
+- Plusieurs lignes, **une seule valeur**
+- `COUNT` : **nombre de lignes**
+- `SUM`, `AVG` : **somme, moyenne**
+- `MIN`, `MAX` : **plus petite, plus grande** valeur
+- `ROUND(valeur, n)` : **arrondi** à `n` décimales
 
 ::right::
 
@@ -195,9 +195,9 @@ FROM livres;
 
 <v-click>
 
-- Une seule ligne de résultat
-- 22 livres, 9380 pages, 1900 au maximum
-- `AS` : nomme la colonne calculée
+- **Une seule ligne** de résultat
+- **22 livres, 9380 pages**, 1900 au maximum
+- `AS` : **nomme** la colonne calculée
 
 </v-click>
 
@@ -231,9 +231,9 @@ FROM livres;
 
 <v-click>
 
-- *Les Années* : `nb_pages` vide
-- `NULL` ignoré : 21 livres comptés
-- Résultat : 447 pages
+- *Les Années* : `nb_pages` **vide**
+- `NULL` **ignoré** : 21 livres comptés
+- Résultat : **447 pages**
 
 </v-click>
 
@@ -246,9 +246,9 @@ layout: two-cols
 
 ::left::
 
-- `COUNT(*)` : toutes les lignes
-- `COUNT(colonne)` : valeurs non vides
-- `COUNT(DISTINCT colonne)` : valeurs différentes
+- `COUNT(*)` : **toutes les lignes**
+- `COUNT(colonne)` : **valeurs non vides**
+- `COUNT(DISTINCT colonne)` : **valeurs différentes**
 
 ::right::
 
@@ -290,8 +290,8 @@ FROM lecteurs;
 
 <v-click>
 
-- `COUNT(*)` : 10 personnes
-- `COUNT(telephone)` : 6, les `NULL` exclus
+- `COUNT(*)` : **10 personnes**
+- `COUNT(telephone)` : 6, les `NULL` **exclus**
 
 </v-click>
 
@@ -327,9 +327,9 @@ FROM emprunts;
 
 <v-click>
 
-- 22 emprunts, 9 personnes
-- Une personne comptée une seule fois
-- Golay : aucun emprunt
+- **22 emprunts, 9 personnes**
+- Une personne comptée **une seule fois**
+- Golay : **aucun emprunt**
 
 </v-click>
 
@@ -349,10 +349,10 @@ class: compact
 
 ::left::
 
-- Une ligne par valeur de la colonne
-- Agrégat calculé dans chaque groupe
-- `SELECT` : colonnes du `GROUP BY`, ou agrégats
-- Plusieurs colonnes : séparées par une virgule
+- **Une ligne par valeur** de la colonne
+- Agrégat calculé **dans chaque groupe**
+- `SELECT` : colonnes du `GROUP BY`, **ou agrégats**
+- **Plusieurs colonnes** : séparées par une virgule
 
 ::right::
 
@@ -432,9 +432,9 @@ ORDER BY nb_emprunts DESC;
 
 <v-click>
 
-- Jointure d'abord, regroupement ensuite
-- `lec.id` : deux homonymes restent séparés
-- Cinq personnes à trois emprunts
+- **Jointure d'abord**, regroupement ensuite
+- `lec.id` : deux **homonymes** restent séparés
+- **Cinq personnes** à trois emprunts
 
 </v-click>
 
@@ -471,9 +471,9 @@ GROUP BY a.id, a.nom;
 
 <v-click>
 
-- `nb_livres` : l'attribut dérivé du cours 02
-- Calculé à la question, jamais faux
-- 10 auteur·rice·s, Hugo, Verne et Zola à trois
+- `nb_livres` : l'**attribut dérivé** du cours 02
+- Calculé à la question, **jamais faux**
+- **10 auteur·rice·s**, Hugo, Verne et Zola à trois
 
 </v-click>
 
@@ -493,9 +493,9 @@ SELECT auteur_id, COUNT(*)
 FROM livres;
 ```
 
-- Une seule ligne : 22
-- `auteur_id` : une valeur au hasard
-- Aucune erreur dans SQLite
+- **Une seule ligne** : 22
+- `auteur_id` : une valeur **au hasard**
+- **Aucune erreur** dans SQLite
 
 ::right::
 
@@ -507,9 +507,9 @@ FROM livres
 GROUP BY auteur_id;
 ```
 
-- Une ligne par auteur·rice
-- Somme des comptes : 22
-- Colonne non agrégée : dans le `GROUP BY`
+- **Une ligne par auteur·rice**
+- Somme des comptes : **22**
+- Colonne **non agrégée** : dans le `GROUP BY`
 
 ---
 layout: two-cols
@@ -530,8 +530,8 @@ LEFT JOIN livres AS l
 GROUP BY a.id, a.nom;
 ```
 
-- Nicolas Bouvier : 1 livre
-- `COUNT(*)` compte la ligne remplie de `NULL`
+- Nicolas Bouvier : **1 livre**
+- `COUNT(*)` compte la **ligne remplie de** `NULL`
 
 ::right::
 
@@ -545,8 +545,8 @@ LEFT JOIN livres AS l
 GROUP BY a.id, a.nom;
 ```
 
-- Nicolas Bouvier : 0 livre
-- `COUNT(l.id)` ignore le `NULL`
+- Nicolas Bouvier : **0 livre**
+- `COUNT(l.id)` **ignore** le `NULL`
 
 ---
 layout: two-cols
@@ -557,10 +557,10 @@ layout: two-cols
 
 ::left::
 
-- Filtre les groupes, après le calcul
-- Condition sur un agrégat
-- `WHERE` : filtre les lignes, avant
-- Toujours après `GROUP BY`
+- **Filtre les groupes**, après le calcul
+- Condition sur un **agrégat**
+- `WHERE` : **filtre les lignes**, avant
+- **Toujours après** `GROUP BY`
 
 ::right::
 
@@ -605,8 +605,8 @@ HAVING COUNT(*) >= 3;
 
 <v-click>
 
-- Table de liaison : un genre par ligne
-- Résultat : roman, historique, aventure
+- Table de liaison : **un genre par ligne**
+- Résultat : **roman, historique, aventure**
 
 </v-click>
 
@@ -630,8 +630,8 @@ WHERE COUNT(*) >= 3
 GROUP BY g.id, g.nom;
 ```
 
-- `WHERE` : avant tout regroupement
-- Erreur : `misuse of aggregate`
+- `WHERE` : **avant tout regroupement**
+- **Erreur** : `misuse of aggregate`
 
 ::right::
 
@@ -646,8 +646,8 @@ GROUP BY g.id, g.nom
 HAVING COUNT(*) >= 3;
 ```
 
-- `HAVING` : une fois les groupes calculés
-- Trois genres
+- `HAVING` : **une fois les groupes calculés**
+- **Trois genres**
 
 ---
 layout: two-cols
@@ -658,10 +658,10 @@ layout: two-cols
 
 ::left::
 
-- Ordre d'écriture imposé
-- `WHERE` : avant le regroupement
-- `HAVING` : après le regroupement
-- Clause absente : on la saute
+- Ordre d'écriture **imposé**
+- `WHERE` : **avant** le regroupement
+- `HAVING` : **après** le regroupement
+- Clause absente : **on la saute**
 
 ::right::
 
@@ -712,9 +712,9 @@ HAVING COUNT(*) >= 2;
 
 <v-click>
 
-- `WHERE` : garde les emprunts rendus
-- `HAVING` : garde les personnes à deux ou plus
-- Résultat : cinq personnes
+- `WHERE` : garde les **emprunts rendus**
+- `HAVING` : garde les personnes à **deux ou plus**
+- Résultat : **cinq personnes**
 
 </v-click>
 
@@ -733,11 +733,11 @@ layout: two-cols
 
 ::left::
 
-- Requête enregistrée dans la base, sous un nom
-- Se lit comme une table
-- Aucune donnée copiée
-- Recalculée à chaque lecture
-- `DROP VIEW` : supprime la requête, pas les données
+- **Requête enregistrée** dans la base, sous un nom
+- Se lit **comme une table**
+- **Aucune donnée copiée**
+- **Recalculée** à chaque lecture
+- `DROP VIEW` : **supprime la requête**, pas les données
 
 ::right::
 
@@ -791,9 +791,9 @@ WHERE nb_emprunts >= 3;
 
 <v-click>
 
-- Écrite une fois, lue chaque matin
-- Nouvel emprunt : vue à jour
-- Résultat : cinq personnes
+- **Écrite une fois**, lue chaque matin
+- Nouvel emprunt : **vue à jour**
+- Résultat : **cinq personnes**
 
 </v-click>
 
@@ -815,9 +815,9 @@ FROM emprunts
 GROUP BY lecteur_id;
 ```
 
-- Copie figée des résultats
-- Prochain emprunt : chiffres faux
-- Attribut dérivé stocké
+- **Copie figée** des résultats
+- Prochain emprunt : **chiffres faux**
+- Attribut dérivé **stocké**
 
 ::right::
 
@@ -830,9 +830,9 @@ FROM emprunts
 GROUP BY lecteur_id;
 ```
 
-- Seule la requête est enregistrée
-- Chiffres recalculés à chaque lecture
-- Toujours à jour
+- Seule **la requête** est enregistrée
+- Chiffres **recalculés** à chaque lecture
+- **Toujours à jour**
 
 ---
 layout: default

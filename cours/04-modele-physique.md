@@ -24,11 +24,11 @@ layout: default
 
 # Cours précédent
 
-- Entité en table, identifiant en clé primaire `PK`
-- Relation 1:N : `FK` dans la table du côté `0..*`
-- Relation N:M : table de liaison, clé primaire composite
-- Normalisation : 1NF, 2NF, 3NF
-- Champs à texte libre : la table de référence
+- **Entité en table**, identifiant en **clé primaire** `PK`
+- **Relation 1:N** : `FK` dans la table du côté `0..*`
+- **Relation N:M** : table de liaison, clé primaire composite
+- **Normalisation** : 1NF, 2NF, 3NF
+- **Champs à texte libre** : la table de référence
 
 <br>
 
@@ -48,17 +48,17 @@ content: center
 
 <Card title="Conceptuel" footer="cours 02 · fait">
 <template #icon><pixelarticons-lightbulb /></template>
-<strong>MCD</strong> · ce que dit le métier : entités, attributs, relations.
+Le MCD décrit le métier : entités, attributs et relations.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Logique" footer="cours 03 · fait">
 <template #icon><pixelarticons-layout /></template>
-<strong>MLD</strong> · la traduction en tables, avec clés étrangères, vérifiée par la normalisation.
+Le MLD traduit ce modèle en tables, puis la normalisation vérifie le découpage.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Physique" color="#e92528" footer="cours 04 · ce cours">
 <template #icon><pixelarticons-database /></template>
-<strong>MPD</strong> · l'implémentation dans un SGBD précis : types SQLite, contraintes, clés étrangères.
+Le MPD l'écrit pour un SGBD précis : types SQLite, contraintes, clés étrangères.
 </Card>
 
 ---
@@ -77,9 +77,9 @@ layout: two-cols
 ::left::
 
 - Implémente le modèle **logique** dans un SGBD précis
-- S'écrit en SQL : un `CREATE TABLE` par table
-- Types et contraintes propres au SGBD
-- Un script `.sql` rejouable à volonté
+- S'écrit en **SQL** : un `CREATE TABLE` par table
+- Types et contraintes **propres au SGBD**
+- Un script `.sql` **rejouable** à volonté
 
 ::right::
 
@@ -174,10 +174,10 @@ layout: two-cols
 
 ::left::
 
-- Une instruction par table
-- Une ligne par colonne : nom, type, contraintes
-- Virgule entre les colonnes
-- Point-virgule à la fin
+- **Une instruction par table**
+- **Une ligne par colonne** : nom, type, contraintes
+- **Virgule** entre les colonnes
+- **Point-virgule** à la fin
 
 ::right::
 
@@ -223,9 +223,9 @@ CREATE TABLE auteurs (
 
 <v-click>
 
-- `INTEGER PRIMARY KEY` : numéro attribué automatiquement
-- `DATE` devient `TEXT`
-- `date_deces` sans contrainte : vide permis
+- `INTEGER PRIMARY KEY` : numéro **attribué automatiquement**
+- `DATE` **devient** `TEXT`
+- `date_deces` sans contrainte : **vide permis**
 
 </v-click>
 
@@ -238,11 +238,11 @@ layout: two-cols
 
 ::left::
 
-- `PRIMARY KEY` : identifiant de la ligne
-- `NOT NULL` : valeur obligatoire
-- `UNIQUE` : aucun doublon dans la colonne
-- `DEFAULT` : valeur posée si rien n'est saisi
-- `CHECK` : condition à respecter
+- `PRIMARY KEY` : **identifiant** de la ligne
+- `NOT NULL` : valeur **obligatoire**
+- `UNIQUE` : **aucun doublon** dans la colonne
+- `DEFAULT` : **valeur posée** si rien n'est saisi
+- `CHECK` : **condition** à respecter
 
 ::right::
 
@@ -291,8 +291,8 @@ CREATE TABLE lecteurs (
 
 <v-click>
 
-- `email` cumule deux contraintes
-- `telephone` sans contrainte : facultatif
+- `email` cumule **deux contraintes**
+- `telephone` sans contrainte : **facultatif**
 
 </v-click>
 
@@ -310,13 +310,13 @@ class: compact
 ::title::
 # Intégrité référentielle
 
-- Toute clé étrangère pointe vers une ligne existante, ou reste vide
+- Toute clé étrangère pointe vers une **ligne existante**, ou reste vide
 
 ::left::
 
-- Le SGBD refuse une ligne orpheline
-- Il refuse aussi de supprimer un parent référencé
-- Garantie posée une fois, dans le schéma
+- Le SGBD refuse une **ligne orpheline**
+- Il refuse aussi de **supprimer un parent** référencé
+- Garantie posée **une fois**, dans le schéma
 
 ::right::
 
@@ -336,7 +336,7 @@ class: compact
 | 1 | Germinal | 3 |
 | 2 | Cosmos | 9 |
 
-- `auteur_id` 9 : aucun auteur, livre orphelin
+- `auteur_id` 9 : aucun auteur, **livre orphelin**
 
 ---
 layout: two-cols
@@ -347,11 +347,11 @@ layout: two-cols
 
 ::left::
 
-- `REFERENCES table(colonne)` après le type
-- Pointe vers la clé primaire du parent
-- `NOT NULL` si le bout parent vaut `1`
-- Le parent se crée avant l'enfant
-- SQLite : contrôle à activer à chaque connexion
+- `REFERENCES table(colonne)` **après le type**
+- Pointe vers la **clé primaire du parent**
+- `NOT NULL` si le **bout parent vaut** `1`
+- Le **parent se crée avant** l'enfant
+- SQLite : contrôle **à activer à chaque connexion**
 
 ::right::
 
@@ -403,9 +403,9 @@ CREATE TABLE livres (
 
 <v-click>
 
-- `auteur_id` : bout `1`, donc `NOT NULL`
-- `rayon_id` : bout `0..1`, vide permis
-- `auteurs` et `rayons` créées avant `livres`
+- `auteur_id` : bout `1`, **donc** `NOT NULL`
+- `rayon_id` : bout `0..1`, **vide permis**
+- `auteurs` et `rayons` **créées avant** `livres`
 
 </v-click>
 
@@ -424,10 +424,10 @@ layout: two-cols
 
 ::left::
 
-- `RESTRICT` : suppression du parent refusée
-- `CASCADE` : enfants supprimés avec le parent
-- `SET NULL` : clé étrangère des enfants vidée
-- Sans clause : refus, comme `RESTRICT`
+- `RESTRICT` : suppression du parent **refusée**
+- `CASCADE` : **enfants supprimés** avec le parent
+- `SET NULL` : clé étrangère des enfants **vidée**
+- Sans clause : **refus**, comme `RESTRICT`
 
 ::right::
 
@@ -480,8 +480,8 @@ CREATE TABLE livres (
 
 <v-click>
 
-- `SET NULL` exige une colonne sans `NOT NULL`
-- `RESTRICT` protège le catalogue
+- `SET NULL` **exige** une colonne sans `NOT NULL`
+- `RESTRICT` **protège** le catalogue
 
 </v-click>
 
@@ -500,11 +500,11 @@ layout: two-cols
 
 ::left::
 
-- Clé formée de plusieurs colonnes
-- Déclarée après la liste des colonnes
-- Le couple ne se répète pas
-- Chaque colonne garde sa `REFERENCES`
-- SQLite : `NOT NULL` explicite sur chaque colonne
+- Clé formée de **plusieurs colonnes**
+- Déclarée **après la liste des colonnes**
+- Le couple **ne se répète pas**
+- Chaque colonne **garde** sa `REFERENCES`
+- SQLite : `NOT NULL` **explicite** sur chaque colonne
 
 ::right::
 
@@ -557,9 +557,9 @@ CREATE TABLE emprunts (
 
 <v-click>
 
-- Le couple `livre_id`, `lecteur_id` identifie l'emprunt
-- `rendu` : `BOOLEAN` traduit en `0` ou `1`
-- Livre emprunté : suppression refusée
+- Le couple `livre_id`, `lecteur_id` **identifie** l'emprunt
+- `rendu` : `BOOLEAN` **traduit** en `0` ou `1`
+- Livre emprunté : **suppression refusée**
 
 </v-click>
 
@@ -578,10 +578,10 @@ layout: two-cols
 
 ::left::
 
-- Activer les clés étrangères en premier
-- Tables sans clé étrangère d'abord
-- Puis les tables qui les référencent
-- Tables de liaison en dernier
+- **Activer les clés étrangères** en premier
+- Tables **sans clé étrangère** d'abord
+- Puis les tables qui les **référencent**
+- Tables de liaison **en dernier**
 
 ::right::
 
@@ -611,7 +611,7 @@ layout: two-cols
 - <a href="https://github.com/romanoe/comem-modeldon-tp">github.com/romanoe/comem-modeldon-tp</a>
 - Bouton **Code** : codespace, ZIP ou clone
 - En local : **Reopen in Container**
-- `sqlite3` et Database Client déjà installés
+- `sqlite3` et Database Client **déjà installés**
 - Database Client : **+**, **SQLite**, puis le fichier `.db`
 
 ::right::
@@ -629,11 +629,11 @@ layout: two-cols
 
 ::left::
 
-- `sqlite3` ouvre la base, ou la crée
-- `.read` exécute un script `.sql`
-- `.tables` liste les tables
-- `.schema` affiche un `CREATE TABLE`
-- `.quit` ferme la base
+- `sqlite3` **ouvre la base**, ou la crée
+- `.read` **exécute** un script `.sql`
+- `.tables` **liste** les tables
+- `.schema` **affiche** un `CREATE TABLE`
+- `.quit` **ferme** la base
 
 ::right::
 
@@ -655,11 +655,11 @@ layout: two-cols
 
 ::left::
 
-- <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque.sql" download>bibliotheque.sql</a> : structure, relançable
-- <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque-donnees.sql" download>bibliotheque-donnees.sql</a> : livres, lecteur·rice·s, emprunts
-- Fichiers glissés dans l'explorateur de VS Code
-- La structure d'abord, les données ensuite
-- Donnée refusée : contrainte à revoir
+- <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque.sql" download>bibliotheque.sql</a> : **structure**, relançable
+- <a href="https://comem-modeldon.onrender.com/exercices/bibliotheque-donnees.sql" download>bibliotheque-donnees.sql</a> : **livres, lecteur·rice·s, emprunts**
+- Fichiers **glissés** dans l'explorateur de VS Code
+- La **structure d'abord**, les données ensuite
+- Donnée refusée : **contrainte à revoir**
 
 ::right::
 
@@ -687,10 +687,10 @@ layout: two-cols
 
 ::left::
 
-- Supprime la table et toutes ses lignes
-- `IF EXISTS` : aucune erreur si la table manque
-- Irréversible : aucune corbeille
-- Tables qui la référencent : supprimées avant elle
+- Supprime la table et **toutes ses lignes**
+- `IF EXISTS` : **aucune erreur** si la table manque
+- **Irréversible** : aucune corbeille
+- Tables qui la référencent : **supprimées avant** elle
 
 ::right::
 
@@ -739,9 +739,9 @@ CREATE TABLE auteurs (...);
 
 <v-click>
 
-- Ordre inverse de la création
-- Tables de liaison supprimées en premier
-- Les données de test disparaissent aussi
+- **Ordre inverse** de la création
+- Tables de liaison supprimées **en premier**
+- Les données de test **disparaissent** aussi
 
 </v-click>
 
@@ -754,11 +754,11 @@ layout: two-cols
 
 ::left::
 
-- `RENAME TO` : renommer la table
-- `RENAME COLUMN` : renommer une colonne
-- `ADD COLUMN` : ajouter une colonne en fin de table
-- `DROP COLUMN` : supprimer une colonne
-- Type et contraintes : non modifiables dans SQLite
+- `RENAME TO` : **renommer la table**
+- `RENAME COLUMN` : **renommer une colonne**
+- `ADD COLUMN` : **ajouter une colonne** en fin de table
+- `DROP COLUMN` : **supprimer une colonne**
+- Type et contraintes : **non modifiables** dans SQLite
 
 ::right::
 
@@ -805,9 +805,9 @@ ALTER TABLE lecteurs
 
 <v-click>
 
-- Une instruction par changement
-- Lignes existantes : `date_inscription` vide
-- Le `CREATE TABLE` du script se corrige aussi
+- **Une instruction par changement**
+- Lignes existantes : `date_inscription` **vide**
+- Le `CREATE TABLE` du script **se corrige aussi**
 
 </v-click>
 

@@ -60,7 +60,7 @@ Les trois niveaux de modèle structurent le semestre : **conceptuel** au cours 0
 | 06 | [Connecter les données](https://comem-modeldon.onrender.com/06-connecter/) | Donnée morcelée · INNER JOIN · LEFT JOIN · RIGHT JOIN · FULL OUTER JOIN · Alias de table · Sous-requêtes · NOT IN · CTE |
 | 07 | [Analyser les données](https://comem-modeldon.onrender.com/07-analyser/) | Indicateur · Agrégation · COUNT · SUM · AVG · MIN · MAX · COUNT DISTINCT · GROUP BY · COUNT et LEFT JOIN · HAVING · WHERE et HAVING · CREATE VIEW · Vue et CTE |
 | 08 | [Indexer et optimiser](https://comem-modeldon.onrender.com/08-optimiser/) | Parcours complet · Index · CREATE INDEX · Index automatiques · EXPLAIN QUERY PLAN · Index composite · Coût d'un index · Dénormalisation |
-| 09 | [La donnée semi-structurée](https://comem-modeldon.onrender.com/09-semi-structure/) | Formes de données · Formats d'échange : CSV, JSON, XML, YAML · Import d'un CSV · Modèle relationnel et JSON · Imbrication et référence · Colonne JSON · json_object · json_group_array |
+| 09 | [La donnée semi-structurée](https://comem-modeldon.onrender.com/09-semi-structure/) | Formes de données · Formats d'échange : CSV, JSON, XML, YAML · Import d'un CSV · Syntaxe JSON, XML et YAML · Modèle relationnel et JSON · Imbrication et référence · Colonne JSON · json_object · json_group_array |
 
 ---
 
