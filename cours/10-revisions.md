@@ -58,7 +58,7 @@ Réviser les cours 05 à 09 en questions.
 <pixelarticons-arrow-right class="text-3xl self-center" />
 <Card title="Examen final" footer="28 janvier">
 <template #icon><pixelarticons-check /></template>
-Sur papier, du cours 04 au 09.
+Sur papier, du cours 05 au 09.
 </Card>
 
 ---
@@ -959,7 +959,6 @@ layout: two-cols
 
 ### Matière
 
-- **Modélisation** : cours 01 à 04
 - **SQL** : cours 05 à 07
 - **Optimisation** : cours 08
 - **Semi-structuré** : cours 09
