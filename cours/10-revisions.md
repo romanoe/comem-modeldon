@@ -62,6 +62,54 @@ Sur papier, du cours 05 au 09.
 </Card>
 
 ---
+layout: grid
+cols: 4fr 1fr 4fr 1fr 4fr 1fr 4fr
+align: stretch
+content: center
+---
+
+# Vue d'ensemble
+
+<Card title="Conceptuel" footer="cours 02">
+<template #icon><pixelarticons-lightbulb /></template>
+Entités, attributs, relations et cardinalités.
+</Card>
+<pixelarticons-arrow-right class="text-3xl self-center" />
+<Card title="Logique" footer="cours 03">
+<template #icon><pixelarticons-layout /></template>
+Tables, clés étrangères et normalisation.
+</Card>
+<pixelarticons-arrow-right class="text-3xl self-center" />
+<Card title="Physique" footer="cours 04">
+<template #icon><pixelarticons-database /></template>
+<code>CREATE TABLE</code>, types et contraintes.
+</Card>
+<pixelarticons-arrow-right class="text-3xl self-center" />
+<Card title="Interroger" footer="cours 05">
+<template #icon><pixelarticons-search /></template>
+Lire, filtrer, trier et modifier les lignes.
+</Card>
+<Card title="Connecter" footer="cours 06">
+<template #icon><pixelarticons-git-merge /></template>
+Jointures, sous-requêtes et CTE.
+</Card>
+<pixelarticons-arrow-right class="text-3xl self-center" />
+<Card title="Analyser" footer="cours 07">
+<template #icon><pixelarticons-chart /></template>
+Compter, additionner et regrouper les lignes.
+</Card>
+<pixelarticons-arrow-right class="text-3xl self-center" />
+<Card title="Optimiser" footer="cours 08">
+<template #icon><pixelarticons-zap /></template>
+Index, plan d'exécution et dénormalisation.
+</Card>
+<pixelarticons-arrow-right class="text-3xl self-center" />
+<Card title="Semi-structuré" footer="cours 09">
+<template #icon><pixelarticons-braces /></template>
+Échanger des données en CSV, JSON, XML ou YAML.
+</Card>
+
+---
 layout: two-cols
 ---
 
