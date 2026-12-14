@@ -1,0 +1,27 @@
+/*
+ * Slides de choix (QCM) : la bonne ligne du tableau des options
+ * s'encadre en rouge quand l'explication, dans un <v-click>, apparaît.
+ * Usage : class: reponse-a (b, c, d) dans le frontmatter de la slide.
+ */
+
+.reponse-a:has(.slidev-vclick-target:not(.slidev-vclick-hidden)) tbody tr:nth-child(1) td,
+.reponse-b:has(.slidev-vclick-target:not(.slidev-vclick-hidden)) tbody tr:nth-child(2) td,
+.reponse-c:has(.slidev-vclick-target:not(.slidev-vclick-hidden)) tbody tr:nth-child(3) td,
+.reponse-d:has(.slidev-vclick-target:not(.slidev-vclick-hidden)) tbody tr:nth-child(4) td {
+  border-top: 3px solid #e92528;
+  border-bottom: 3px solid #e92528;
+}
+
+.reponse-a:has(.slidev-vclick-target:not(.slidev-vclick-hidden)) tbody tr:nth-child(1) td:first-child,
+.reponse-b:has(.slidev-vclick-target:not(.slidev-vclick-hidden)) tbody tr:nth-child(2) td:first-child,
+.reponse-c:has(.slidev-vclick-target:not(.slidev-vclick-hidden)) tbody tr:nth-child(3) td:first-child,
+.reponse-d:has(.slidev-vclick-target:not(.slidev-vclick-hidden)) tbody tr:nth-child(4) td:first-child {
+  border-left: 3px solid #e92528;
+}
+
+.reponse-a:has(.slidev-vclick-target:not(.slidev-vclick-hidden)) tbody tr:nth-child(1) td:last-child,
+.reponse-b:has(.slidev-vclick-target:not(.slidev-vclick-hidden)) tbody tr:nth-child(2) td:last-child,
+.reponse-c:has(.slidev-vclick-target:not(.slidev-vclick-hidden)) tbody tr:nth-child(3) td:last-child,
+.reponse-d:has(.slidev-vclick-target:not(.slidev-vclick-hidden)) tbody tr:nth-child(4) td:last-child {
+  border-right: 3px solid #e92528;
+}

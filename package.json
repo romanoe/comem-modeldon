@@ -14,6 +14,7 @@
     "dev:07": "slidev cours/07-analyser.md --open",
     "dev:08": "slidev cours/08-optimiser.md --open",
     "dev:09": "slidev cours/09-semi-structure.md --open",
+    "dev:10": "slidev cours/10-revisions.md --open",
     "build": "node scripts/build-all.mjs",
     "build:force": "node scripts/build-all.mjs --force",
     "index": "node scripts/generate-index.mjs"

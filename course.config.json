@@ -81,6 +81,13 @@
       "out": "09-semi-structure",
       "title": "La donnée semi-structurée",
       "tp": "09-semi-structure/tp"
+    },
+    {
+      "src": "cours/10-revisions.md",
+      "out": "10-revisions",
+      "title": "Révisions",
+      "tp": "10-revisions/tp",
+      "corrige": "10-revisions/corrige-semaine-10"
     }
   ]
 }

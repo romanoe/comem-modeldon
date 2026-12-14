@@ -37,3 +37,6 @@ services:
       - type: rewrite
         source: /09-semi-structure/*
         destination: /09-semi-structure/index.html
+      - type: rewrite
+        source: /10-revisions/*
+        destination: /10-revisions/index.html
