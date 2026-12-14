@@ -701,7 +701,7 @@ Un compteur <code>nb_emprunts</code> sur le livre se défend, s'il est mesuré e
 </Card>
 <Card title="Copie de confort" color="#e92528">
 <template #icon><pixelarticons-close /></template>
-Recopier <code>titre</code> dans <code>emprunts</code>, c'est l'erreur de 2NF vue au cours 03.
+Recopier <code>titre</code> dans <code>emprunts</code>, c'est l'erreur de 2NF vue au <a href="https://comem-modeldon.onrender.com/03-modele-logique/deuxieme-forme-normale">cours 03</a>.
 </Card>
 
 ---

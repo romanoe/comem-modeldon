@@ -277,7 +277,7 @@ FROM emprunts;
 
 - Sans `DISTINCT` : **un numéro par emprunt**
 - `AS` : **en-tête** `lecteur` dans le résultat
-- Les noms sont dans `lecteurs` : **cours 06**
+- Les noms sont dans `lecteurs` : **[cours 06](https://comem-modeldon.onrender.com/06-connecter/donnee-morcelee)**
 
 </v-click>
 

@@ -69,6 +69,7 @@ layout: section
 
 ---
 layout: two-cols
+routeAlias: modele-physique
 ---
 
 ::title::
@@ -105,7 +106,7 @@ content: center
   class="w-1/3 mx-auto framed"
   src="/images/03/mld-complet.svg"
   alt="Le MLD complet de la bibliothèque"
-  caption="MLD · cours 03"
+  caption="MLD · <a href='https://comem-modeldon.onrender.com/03-modele-logique/mld-complet'>cours 03</a>"
 />
 
 ---

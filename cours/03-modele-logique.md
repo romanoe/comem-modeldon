@@ -70,6 +70,7 @@ layout: section
 
 ---
 layout: two-cols
+routeAlias: modele-logique
 ---
 
 ::title::
@@ -82,7 +83,7 @@ layout: two-cols
 - Reste **indépendant du SGBD**
 - Garantit la **cohérence** des liens
 - Sert de **langue commune** au développement
-- Prépare le **modèle physique** (MPD - cours 04)
+- Prépare le **modèle physique** (MPD - [cours 04](https://comem-modeldon.onrender.com/04-modele-physique/modele-physique))
 
 ::right::
 
@@ -147,6 +148,7 @@ layout: two-cols
 
 ---
 layout: section
+routeAlias: traduire-relations
 ---
 
 # Traduire les relations
@@ -326,6 +328,7 @@ layout: section
 
 ---
 layout: two-cols
+routeAlias: normalisation
 ---
 
 ::title::
@@ -436,6 +439,7 @@ class: compact
 ---
 layout: two-cols
 class: compact split
+routeAlias: deuxieme-forme-normale
 ---
 
 ::title::
@@ -718,6 +722,7 @@ La clé, toute la clé, rien que la clé.
 
 ---
 layout: section
+routeAlias: mld-complet
 ---
 
 # Le modèle logique complet
@@ -735,7 +740,7 @@ content: center
   class="w-full my-4"
   src="/images/03/mcd-complet.svg"
   alt="Le MCD complet de la bibliothèque"
-  caption="MCD · cours 02"
+  caption="MCD · <a href='https://comem-modeldon.onrender.com/02-modele-conceptuel/mcd-complet'>cours 02</a>"
 />
 <Figure
   class="w-2/3 mx-auto my-4"

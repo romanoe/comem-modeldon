@@ -530,6 +530,7 @@ layout: two-cols
 | 07 | Analyser | Agréger des données et créer des vues |
 | 08 | Optimiser | Indexer et lire un plan d'exécution |
 | 09 | Semi-structuré | Importer un CSV, lire et produire du JSON |
+| 10 | Révisions | Lire, corriger et choisir une requête |
 
 ---
 layout: section
@@ -665,6 +666,7 @@ Cours et TP portent sur ce même musée, enrichi séance après séance.
 | 07 | Chiffre d'affaires · fréquentation par salle |
 | 08 | Accélérer les requêtes fréquentes |
 | 09 | Import de la billetterie · catalogue JSON |
+| 10 | Requêtes écrites à la main, vérifiées dans `sqlite3` |
 
 ---
 layout: two-cols

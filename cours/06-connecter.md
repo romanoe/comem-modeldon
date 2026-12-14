@@ -94,6 +94,7 @@ layout: section
 ---
 layout: two-cols
 class: compact split
+routeAlias: donnee-morcelee
 ---
 
 ::title::
@@ -188,6 +189,7 @@ layout: section
 ---
 layout: two-cols-bottom
 class: compact
+routeAlias: inner-join
 ---
 
 ::title::

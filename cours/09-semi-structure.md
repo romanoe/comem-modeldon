@@ -56,9 +56,9 @@ Accélérer les requêtes avec des index, et le vérifier.
 Échanger des données en CSV, JSON, XML ou YAML.
 </Card>
 <pixelarticons-arrow-right class="text-3xl self-center" />
-<Card title="Examen final" footer="janvier-février">
-<template #icon><pixelarticons-check /></template>
-Sur papier, sur l'ensemble des cours 01 à 09.
+<Card title="Révisions" footer="cours 10">
+<template #icon><pixelarticons-notes /></template>
+Réviser les cours 05 à 09 en questions.
 </Card>
 
 ---
@@ -610,7 +610,7 @@ layout: two-cols
 ```
 
 - Auteur **copié dans chaque livre**
-- **Deux orthographes** : l'anomalie du cours 03
+- **Deux orthographes** : l'anomalie du [cours 03](https://comem-modeldon.onrender.com/03-modele-logique/normalisation)
 
 ::right::
 
@@ -786,7 +786,7 @@ Quelle requête ?
 
 <v-click at="2">
 
-- **Jointure d'abord**, comme au cours 06
+- **Jointure d'abord**, comme au [cours 06](https://comem-modeldon.onrender.com/06-connecter/inner-join)
 - **Une ligne, un objet**
 - SQLite l'affiche sur **une seule ligne**
 

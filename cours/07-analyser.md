@@ -107,7 +107,7 @@ class: compact split
 
 - Une valeur qui **résume plusieurs lignes**
 - **Calculé** au moment de la question
-- **Jamais stocké** : attribut dérivé, cours 02
+- **Jamais stocké** : attribut dérivé, [cours 02](https://comem-modeldon.onrender.com/02-modele-conceptuel/attribut-derive)
 
 ::right::
 
@@ -471,7 +471,7 @@ GROUP BY a.id, a.nom;
 
 <v-click>
 
-- `nb_livres` : l'**attribut dérivé** du cours 02
+- `nb_livres` : l'**attribut dérivé** du [cours 02](https://comem-modeldon.onrender.com/02-modele-conceptuel/attribut-derive)
 - Calculé à la question, **jamais faux**
 - **10 auteur·rice·s**, Hugo, Verne et Zola à trois
 

@@ -381,6 +381,7 @@ Un seul <code>contact</code> qui mélange l'adresse et le numéro.
 
 ---
 layout: two-cols
+routeAlias: attribut-derive
 ---
 
 ::title::
@@ -666,6 +667,7 @@ layout: default
 
 ---
 layout: section
+routeAlias: mcd-complet
 ---
 
 # Le diagramme complet
@@ -691,7 +693,7 @@ layout: default
 | Relation | Un trait entre deux boîtes, un verbe au milieu |
 | Cardinalité | `0..1`, `1`, `0..*`, `1..*` au bout de chaque trait |
 
-Le **modèle logique** traduit ce diagramme au cours 03 : clés étrangères, tables de liaison, tables.
+Le **modèle logique** traduit ce diagramme au [cours 03](https://comem-modeldon.onrender.com/03-modele-logique/modele-logique) : clés étrangères, tables de liaison, tables.
 
 ---
 layout: section
@@ -746,7 +748,7 @@ routeAlias: tp
 
 <Card color="#16a34a" tag="tip" title="Pas encore de clés étrangères">
 <template #icon><pixelarticons-git-branch /></template>
-Le diagramme reste conceptuel. La traduction des cardinalités en <code>FK</code> et en tables de liaison est au cours 03.
+Le diagramme reste conceptuel. La traduction des cardinalités en <code>FK</code> et en tables de liaison est au <a href="https://comem-modeldon.onrender.com/03-modele-logique/traduire-relations">cours 03</a>.
 </Card>
 
 <Card color="#6b7280" tag="note" title="Un diagramme qui grossit">
