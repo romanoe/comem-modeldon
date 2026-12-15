@@ -3,3 +3,5 @@ dist
 .build-cache.json
 cours/node_modules
 
+# Examen final réel : jamais commité, jamais publié
+revisions/final/

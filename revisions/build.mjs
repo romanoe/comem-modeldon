@@ -7,18 +7,23 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-chromium'
 
 const dir = dirname(fileURLToPath(import.meta.url))
-// Le corrigé est ignoré par git : il n'existe pas dans un clone du dépôt.
-const documents = ['examen-type', 'examen-type-corrige'].filter((name) => existsSync(join(dir, `${name}.md`)))
+// Un corrigé est ignoré par git tant qu'il n'est pas publié : il n'existe pas dans un clone du dépôt.
+const documents = ['examen-type', 'examen-type-corrige', 'examen-type-final', 'examen-type-final-corrige'].filter((name) => existsSync(join(dir, `${name}.md`)))
 
 const pageNumbers = `<div style="width:100%;text-align:center;font-size:9px;color:#666;font-family:Helvetica,Arial,sans-serif">
   <span class="pageNumber"></span> / <span class="totalPages"></span>
 </div>`
 
-const headers = {
-  'examen-type': `<div style="width:100%;font-size:12px;color:#222;font-family:Helvetica,Arial,sans-serif;padding:0 18mm;text-align:right">
+const copie = `<div style="width:100%;font-size:12px;color:#222;font-family:Helvetica,Arial,sans-serif;padding:0 18mm;text-align:right">
     Nom :&nbsp;____________&nbsp;&nbsp; Prénom :&nbsp;____________&nbsp;&nbsp; Classe :&nbsp;________
-  </div>`,
-  'examen-type-corrige': `<div style="width:100%;font-size:12px;color:#d6271e;font-weight:bold;font-family:Helvetica,Arial,sans-serif;padding:0 18mm;text-align:right">CORRIGÉ</div>`,
+  </div>`
+const corrige = `<div style="width:100%;font-size:12px;color:#d6271e;font-weight:bold;font-family:Helvetica,Arial,sans-serif;padding:0 18mm;text-align:right">CORRIGÉ</div>`
+
+const headers = {
+  'examen-type': copie,
+  'examen-type-corrige': corrige,
+  'examen-type-final': copie,
+  'examen-type-final-corrige': corrige,
 }
 
 const browser = await chromium.launch()

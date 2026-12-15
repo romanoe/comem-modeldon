@@ -118,3 +118,17 @@ figcaption { display: none; }
 .cote { display: flex; gap: 10pt; align-items: flex-start; }
 .cote > * { margin-top: 0; }
 .cote table { width: auto; }
+
+/* Corrigé : consigne rappelée avant la solution */
+.consigne { background: #f4f4f4; border-left: 3px solid #999; padding: 0.3rem 0.8rem; margin: 0.4rem 0 0.6rem; break-inside: avoid; }
+.consigne p { margin: 0.25rem 0; }
+.consigne pre { background: #fff; }
+
+/* Corrigés : la bonne réponse du QCM en vert, case remplie */
+li:has(input:checked) { color: #16a34a; }
+li:has(input:checked) strong, li:has(input:checked) code { color: #16a34a; }
+input[type=checkbox]:checked { background: #16a34a; border-color: #16a34a; }
+
+/* QCM : tables d'exemple compactes, à la largeur de leur contenu */
+.question table { width: auto; min-width: 35%; margin: 0.2rem 0 0.4rem; }
+.question th, .question td { padding: 0.12rem 0.7rem; font-size: 9.5pt; }

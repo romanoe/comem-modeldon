@@ -14,9 +14,19 @@
       "md": "revisions/examen-type.md"
     },
     {
-      "title": "Examen type · Corrigé",
+      "title": "Examen type · Intermédiaire · Corrigé",
       "pdf": "revisions/examen-type-corrige.pdf",
       "md": "revisions/examen-type-corrige.md"
+    },
+    {
+      "title": "Examen type · Final",
+      "pdf": "revisions/examen-type-final.pdf",
+      "md": "revisions/examen-type-final.md"
+    },
+    {
+      "title": "Examen type · Final · Corrigé",
+      "pdf": "revisions/examen-type-final-corrige.pdf",
+      "md": "revisions/examen-type-final-corrige.md"
     }
   ],
   "decks": [
